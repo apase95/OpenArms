@@ -69,7 +69,7 @@ Node unit tests inject frame/list adapters và kiểm tra pure helpers, không n
 
 ### Feature controls
 
-`/arms-skills` là slash command duy nhất, mở main menu; Features luôn truy cập được
+`/arms-skills` mở main menu; Features luôn truy cập được
 kể cả khi tất cả runtime features OFF. Skill browser là internal controller, không đăng ký lệnh riêng.
 TUI lưu flag vào project cố định lúc mở, không gọi model/tool để mutate config. Backend
 reread flags khi chạy hooks, không chỉ đổi hiển thị UI. Persistence, failure policy và

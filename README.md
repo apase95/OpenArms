@@ -6,7 +6,8 @@
 
 **Native skill browser + output compactor cho OpenCode.**
 
-- `/arms-skills`: lệnh duy nhất mở **Skills management / Output compaction / Features**.
+- `/arms-skills`: mở **Skills management / Output compaction / Features**.
+- `/files-changed`: [xem diff cục bộ theo nhánh đích](docs/features.md#files-changed), không gọi model.
   Vào **Features** → chọn chức năng → **ON / OFF** theo project, mặc định ON.
   Vào **Skills management** → tên skill theo Alphabet → **ON / OFF / REQUEST**.
   OFF từng skill chặn native skill calls; REQUEST chỉ append yêu cầu vào draft.

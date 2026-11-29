@@ -32,11 +32,32 @@ Không REQUEST, preview hoặc auto-submit trong feature controls. Back/Done n�
 ở footer mọi dialog; Back về tầng trước, ở menu chính thì đóng. Done/Esc đóng, không hoàn
 tác lựa chọn đã lưu. Phím tắt footer: Alt+← / Alt+Enter. Không sửa UI native của OpenCode.
 
-`/arms-skills` là **lệnh OpenArms duy nhất**, luôn mở menu tổng, không còn shortcut riêng
-mở catalog. Skills management vẫn tôn trọng feature OFF. `/skills` thuộc OpenCode,
-hoạt động theo native permissions của host.
+`/arms-skills` luôn mở menu tổng, không có shortcut riêng cho catalog. Skills management
+vẫn tôn trọng feature OFF. `/skills` thuộc OpenCode, hoạt động theo native permissions.
 
-## 2. Hai feature thực sự có trong runtime
+<a id="files-changed"></a>
+### `/files-changed`
+
+Mở từ một worktree Git cục bộ. Lọc và chọn nhánh local hoặc remote-tracking;
+upstream được chọn sẵn nếu có. Chọn nhánh là mở ngay preview cuộn được, sát bốn
+mép pane khi host có bản vá OpenArms (bản gốc dùng dialog `xlarge`). Các file xếp
+nối tiếp trong cùng màn hình, mỗi file có khung và tiêu đề riêng; không có bước chọn file. **Back** đổi nhánh, **Page Up** hoặc **Esc** đóng preview mà
+không rời phiên chat.
+
+Nhãn `A`/`M`/`D` lần lượt là xanh lá, vàng và đỏ. Diff dùng bảng màu lấy cảm hứng
+GitHub, chọn bản sáng/tối theo OpenCode: nền xanh lá cho dòng thêm, đỏ cho dòng xóa.
+Cú pháp được tô cục bộ theo đuôi file (ví dụ Java, Kotlin, XML, TypeScript); file
+không hỗ trợ vẫn hiện dạng văn bản thường. Màu vàng đánh dấu file sửa, không tô
+vàng các dòng ngữ cảnh.
+So workspace trực tiếp với đầu nhánh đích, không dùng merge-base: thấy cả commit
+chưa push, thay đổi chưa commit và file mới không bị ignore. Nếu cùng đường dẫn
+vừa bị Git coi là xóa vừa tồn tại dưới dạng untracked, preview hiện hai đoạn xóa/thêm.
+Theo cách trình bày [Files changed của GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request), mỗi file chỉ hiện các hunk và tối đa ba dòng ngữ cảnh quanh mỗi vùng thay đổi ([`git diff --unified=3`](https://git-scm.com/docs/git-diff)). File thêm/xóa có thể hiện cả nội dung vì mọi dòng đều thay đổi. File binary không có diff theo dòng. Preview có giới hạn 100 file, 180 dòng mỗi file, 1.800 dòng tổng và 256 KiB mỗi lệnh diff; báo khi nội dung bị rút gọn.
+
+Không gọi model, không fetch, không checkout, không sửa index. Các nhánh remote-tracking
+phản ánh lần fetch gần nhất. Worktree có thể tiếp tục thay đổi giữa lúc liệt kê và mở diff.
+
+## 2. Công tắc tính năng trong runtime
 
 | Feature / ID | ON (mặc định) | OFF |
 |---|---|---|
