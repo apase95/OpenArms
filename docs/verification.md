@@ -86,6 +86,16 @@ Không tiers/selective mappings/cache/smoke framework, Docker/Python/PTY hoặc 
 Không chạy unchanged suite nhiều lần; diagnose failure trước retry. Full ở đây là **full unit
 suite**, không phải end-to-end acceptance.
 
+### Smoke test `/files-changed`
+
+`npm test` chạy `tests/files-changed.test.ts` trên repo Git tạm: đổi nhánh đích,
+kiểm tra upstream, commit chưa push, staged/unstaged, file thêm/xóa/ignore và index không đổi.
+Để kiểm tra TUI thủ công, mở OpenCode trong repo thử, gõ `/files-changed`, chọn hai
+nhánh khác nhau và xác nhận preview lớn mở ngay sau khi chọn, không có bảng chọn file.
+Cuộn qua nhiều nhóm file, kiểm tra màu A/M/D, dòng +/- và ngữ cảnh quanh hunk.
+Dùng Back để đổi nhánh; thử cả Page Up và Esc để đóng. Xác nhận session và
+bản nháp vẫn còn. Smoke test Git không thay bước kiểm tra TUI này.
+
 <a id="manual-acceptance"></a>
 ## 3. Manual acceptance trước release
 

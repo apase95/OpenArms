@@ -10,7 +10,7 @@ export function skillListRenderer(api: TuiPluginApi): SkillListRenderer {
   return props => {
     const dimensions = useTerminalDimensions()
     const [query, setQuery] = createSignal("")
-    const [selected, setSelected] = createSignal(0)
+    const [selected, setSelected] = createSignal(props.initialSelected ?? 0)
     const filtered = createMemo(() => filterSkillOptions(props.options, query()))
     const rows = createMemo(() => Math.max(1, Math.floor(dimensions().height / 2) - 6))
     const window = createMemo(() => skillListWindow(filtered().length, selected(), rows()))
