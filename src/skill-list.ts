@@ -6,6 +6,7 @@ export type SkillListProps = {
   placeholder: string
   options: SkillListOption[]
   offValues: ReadonlySet<number>
+  initialSelected?: number
   onSelect: (option: SkillListOption) => void
 }
 export type SkillListRenderer = (props: SkillListProps) => ReturnType<TuiPluginApi["ui"]["DialogSelect"]>

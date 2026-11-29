@@ -26,5 +26,8 @@
     "test": "node scripts/arms-test.mjs verify",
     "test:plan": "node scripts/arms-test.mjs verify --plan",
     "test:policy": "node scripts/arms-test.mjs policy"
+  },
+  "dependencies": {
+    "lowlight": "3.3.0"
   }
 }
