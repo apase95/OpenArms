@@ -70,6 +70,8 @@ function DiffPreview(props: { api: TuiPluginApi; title: string; close: () => voi
   const dimensions = useTerminalDimensions()
   const theme = () => props.api.theme.current
   const palette = () => githubDiffPalette[props.api.theme.mode()]
+  const canvas = () => props.api.theme.mode() === "dark" ? "#0c0c0c" : theme().backgroundPanel
+  const bar = () => props.api.theme.mode() === "dark" ? "#161616" : theme().backgroundElement
   const sections = createMemo(() => (props.result?.sections ?? []).map(section => ({
     ...section, syntax: colorDiffRows(section.file.file, section.rows),
   })))
@@ -78,13 +80,14 @@ function DiffPreview(props: { api: TuiPluginApi; title: string; close: () => voi
     { key: "alt+left", cmd: props.back, desc: "Change comparison branch" },
   ] })
   onCleanup(unregister)
-  return <box width="100%" height={props.fullscreen ? "100%" : undefined} flexDirection="column">
+  return <box width="100%" height={props.fullscreen ? "100%" : undefined} flexDirection="column" backgroundColor={canvas()}>
     <box flexDirection="row" justifyContent="space-between" paddingLeft={1} paddingRight={1} flexShrink={0}
-      backgroundColor={theme().backgroundElement}>
+      backgroundColor={bar()}>
       <text fg={theme().text} wrapMode="none">{props.title}{props.result ? ` · ${props.result.total} files` : ""}</text>
       <text fg={theme().textMuted} wrapMode="none">PgUp / Esc to close</text>
     </box>
     <scrollbox focused flexGrow={props.fullscreen ? 1 : 0} flexShrink={1} minHeight={1}
+      viewportOptions={{ backgroundColor: canvas() }} contentOptions={{ backgroundColor: canvas(), paddingLeft: 1, paddingRight: 1 }}
       height={props.fullscreen ? undefined : Math.max(1, Math.floor(dimensions().height * 0.6))}>
       <Show when={props.result} fallback={<text fg={props.error ? theme().error : theme().textMuted}>{props.error ?? "Reading file changes…"}</text>}>
         {result => <>
@@ -116,8 +119,8 @@ function DiffPreview(props: { api: TuiPluginApi; title: string; close: () => voi
       </Show>
     </scrollbox>
     <box flexDirection="row" justifyContent="space-between" paddingLeft={1} paddingRight={1} flexShrink={0}
-      backgroundColor={theme().backgroundElement}>
-      <text fg={theme().accent} onMouseUp={props.back}>Back · Alt+←</text>
+      backgroundColor={bar()}>
+      <text fg={theme().textMuted} onMouseUp={props.back}>Back · Alt+←</text>
       <text fg={theme().textMuted} onMouseUp={props.close}>Done</text>
     </box>
   </box>
