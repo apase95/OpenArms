@@ -14,6 +14,7 @@ Sau khi restart cả client/server để nạp cùng checkout, gõ **`/arms-skil
 OpenArms
   Skills management
   Output compaction
+  Files Changed
   Features
 ```
 
@@ -38,7 +39,9 @@ vẫn tôn trọng feature OFF. `/skills` thuộc OpenCode, hoạt động theo 
 <a id="files-changed"></a>
 ### `/files-changed`
 
-Mở từ một worktree Git cục bộ. Chọn **Workspace** (mặc định) hoặc **HEAD commit**,
+Mở trực tiếp bằng `/files-changed` hoặc từ `/arms-skills` → **Files Changed**.
+Cả hai mở cùng chức năng trong worktree Git cục bộ. Nếu vào từ `/arms-skills`,
+**Back** ở màn hình đầu của Files Changed quay lại menu OpenArms. Chọn **Workspace** (mặc định) hoặc **HEAD commit**,
 rồi lọc và chọn nhánh local hoặc remote-tracking. Upstream được chọn sẵn nếu có.
 Nếu local và remote-tracking cùng tên nhánh và cùng commit, menu chỉ hiện tên
 local (ví dụ `dev`, không thêm `· origin/dev`). Dòng gộp vẫn được đánh dấu

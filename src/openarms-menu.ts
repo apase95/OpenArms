@@ -9,7 +9,7 @@ type Context = { target: Target; store: ProjectFeatures }
 
 /** Feature controls remain accessible even when every runtime feature is OFF. */
 export function installOpenArmsMenu(api: TuiPluginApi, frame: DialogFrame,
-  dependencies: { features?: FeatureStores; skills?: (root: string) => ProjectSkills; skillList?: SkillListRenderer } = {}) {
+  dependencies: { features?: FeatureStores; skills?: (root: string) => ProjectSkills; skillList?: SkillListRenderer; openFilesChanged?: (onBack: () => void) => void } = {}) {
   const stores = dependencies.features ?? projectFeatures
   let disposed = false, busy = false, view = 0
   const notify = (code: string, message: string) => {
@@ -52,12 +52,14 @@ export function installOpenArmsMenu(api: TuiPluginApi, frame: DialogFrame,
       options: [
         { title: "Skills management", value: "skills" },
         { title: "Output compaction", value: "output" },
+        ...(dependencies.openFilesChanged ? [{ title: "Files Changed", value: "files-changed" }] : []),
         { title: "Features", value: "features" },
       ],
       onSelect: option => {
         if (!active() || !check(current)) return
         if (option.value === "skills") void skills.open(active)
         else if (option.value === "output") void showOutput(context)
+        else if (option.value === "files-changed") dependencies.openFilesChanged?.(() => { if (check(current)) open() })
         else if (option.value === "features") showFeatures(context)
       },
     }), close)

@@ -13,7 +13,8 @@ export function installFilesChanged(api: TuiPluginApi, frame: DialogFrame, list:
   let view = 0, disposed = false
   type Render = () => ReturnType<TuiPluginApi["ui"]["DialogAlert"]>
   const close = () => { ++view; api.ui.dialog.clear() }
-  const open = async () => {
+  const open = async (onBack = close) => {
+    if (disposed) return
     const directory = api.state.path.directory
     const route = () => JSON.stringify(api.route.current)
     const originalRoute = route()
@@ -29,8 +30,8 @@ export function installFilesChanged(api: TuiPluginApi, frame: DialogFrame, list:
       }
       return token
     }
-    const notice = (title: string, message: string, back = close) => show(() => api.ui.DialogAlert({ title, message }), back)
-    const fail = (error: unknown, back = close) => notice("Files changed", error instanceof Error ? error.message : "Comparison failed.", back)
+    const notice = (title: string, message: string, back = onBack) => show(() => api.ui.DialogAlert({ title, message }), back)
+    const fail = (error: unknown, back = onBack) => notice("Files changed", error instanceof Error ? error.message : "Comparison failed.", back)
     const token = notice("Files changed", "Reading local Git branches…")
     try {
       const { root, branches, upstream, headOid } = await openComparison(directory)
@@ -45,7 +46,7 @@ export function installFilesChanged(api: TuiPluginApi, frame: DialogFrame, list:
           initialSelected: 0,
           options: modes.map(({ title }, value) => ({ value, title })),
           onSelect: option => { if (current(active) && modes[option.value]) chooseBranch(modes[option.value].source) },
-        }))
+        }), onBack)
       }
       const isUpstream = (branch: typeof branches[number]) => branch.name === upstream || branch.aliases?.includes(upstream)
       const chooseBranch = (source: ComparisonSource) => {
@@ -55,7 +56,7 @@ export function installFilesChanged(api: TuiPluginApi, frame: DialogFrame, list:
             title: branch.name + (isUpstream(branch) ? " (upstream)" : ""),
           })),
           onSelect: option => { if (current(active)) void compare(option.value, source) },
-        }), headOid ? chooseMode : close)
+        }), headOid ? chooseMode : onBack)
       }
       const compare = async (index: number, source: ComparisonSource) => {
         const branch = branches[index]
@@ -80,6 +81,7 @@ export function installFilesChanged(api: TuiPluginApi, frame: DialogFrame, list:
   const unregister = api.keymap.registerLayer({ commands: [{ name: "openarms.files-changed", title: "Files changed", namespace: "palette",
     slashName: "files-changed", desc: "Compare workspace files or the HEAD commit with a Git branch", run: () => void open() }], bindings: [] })
   api.lifecycle.onDispose(() => { disposed = true; ++view; unregister() })
+  return { open }
 }
 
 function DiffPreview(props: { api: TuiPluginApi; title: string; close: () => void; back: () => void; fullscreen: boolean; error?: string;

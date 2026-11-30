@@ -11,7 +11,7 @@
 **OpenArms adds skill management, shorter tool output, and Git diff previews to [OpenCode](https://opencode.ai/).**
 
 <p align="center">
-  <img src="assets/openarms_dialog.png" alt="OpenArms menu with Skills management, Output compaction, and Features" width="420">
+  <img src="assets/openarms_dialog.png" alt="OpenArms menu with Skills management, Output compaction, Files Changed, and Features" width="420">
 </p>
 
 ## Features
@@ -20,7 +20,7 @@
 |---|---|---|
 | Turn a skill on or off, or request it | `/arms-skills` → **Skills management** | Browse OpenCode's skill catalog and choose **ON**, **OFF**, or **REQUEST** for the current project. |
 | Read build or test results without scrolling through the full log | `/arms-skills` → **Output compaction** | OpenArms can shorten supported tool output. If it saves the original successfully, you can look it up later. |
-| Check changes against a branch | `/files-changed` | Choose **Workspace** to include local edits and untracked files that are not ignored, or **HEAD commit** to compare only committed snapshots. No fetch, checkout, or model call. |
+| Check changes against a branch | `/files-changed` or `/arms-skills` → **Files Changed** | Choose **Workspace** to include local edits and untracked files that are not ignored, or **HEAD commit** to compare only committed snapshots. No fetch, checkout, or model call. |
 | Turn features on or off for a project | `/arms-skills` → **Features** | Control Skills management, Output compaction, and Compact transcript where supported. The menu stays available even if all features are off. |
 
 ## Installation
