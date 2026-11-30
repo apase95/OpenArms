@@ -198,7 +198,7 @@ index e1f554f..55db991 100644
    const { theme } = useTheme()
    const ctx = use()
 diff --git a/packages/tui/src/ui/dialog.tsx b/packages/tui/src/ui/dialog.tsx
-index 5028163..1237297 100644
+index 5028163..6252e2b 100644
 --- a/packages/tui/src/ui/dialog.tsx
 +++ b/packages/tui/src/ui/dialog.tsx
 @@ -8,9 +8,11 @@ import { Flag } from "@opencode-ai/core/flag/flag"
@@ -239,7 +239,7 @@ index 5028163..1237297 100644
 -        maxWidth={dimensions().width - 2}
 +        width={fullscreen() ? dimensions().width : width()}
 +        maxWidth={fullscreen() ? dimensions().width : dimensions().width - 2}
-+        height={fullscreen() ? dimensions().height : undefined}
++        height={fullscreen() ? dimensions().height : "auto"}
          backgroundColor={theme.backgroundPanel}
 -        paddingTop={1}
 +        paddingTop={fullscreen() ? 0 : 1}
@@ -264,3 +264,21 @@ index 5028163..1237297 100644
        setStore("size", size)
      },
    }
+@@ -213,9 +217,14 @@ export function DialogProvider(props: ParentProps) {
+         onMouseUp={!Flag.OPENCODE_EXPERIMENTAL_DISABLE_COPY_ON_SELECT ? copySelection : undefined}
+       >
+         <Show when={value.stack.length}>
+-          <Dialog onClose={() => value.clear()} size={value.size}>
+-            {value.stack.at(-1)!.element}
+-          </Dialog>
++          {/* Fullscreen owns a fixed-height Yoga node. Do not reuse it for content-sized dialogs. */}
++          <Show keyed when={value.size === "fullscreen" ? "fullscreen" : "windowed"}>
++            {(layout) => (
++              <Dialog onClose={() => value.clear()} size={layout === "fullscreen" ? "fullscreen" : value.size}>
++                {value.stack.at(-1)!.element}
++              </Dialog>
++            )}
++          </Show>
+         </Show>
+       </box>
+     </ctx.Provider>

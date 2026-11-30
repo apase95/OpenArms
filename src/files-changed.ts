@@ -8,7 +8,14 @@ const diffFlags = ["--no-ext-diff", "--no-textconv", "--no-color", "--no-renames
 const previewFlags = [...diffFlags, "--unified=3", "--inter-hunk-context=0"]
 const maxDiff = 256 * 1024
 const oidPattern = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/
-export type Branch = { name: string; oid: string }
+export type Branch = { name: string; oid: string; aliases?: string[] }
+export type ComparisonSource = { mode: "workspace" } | { mode: "head"; oid: string }
+const workspace: ComparisonSource = { mode: "workspace" }
+
+function revisions(branch: Branch, source: ComparisonSource) {
+  if (!oidPattern.test(branch.oid) || (source.mode === "head" && !oidPattern.test(source.oid))) throw Error("Invalid comparison target.")
+  return source.mode === "head" ? [branch.oid, source.oid] : [branch.oid]
+}
 export type ChangedFile = { status: string; file: string; untracked?: boolean }
 
 async function git(cwd: string, args: string[], options: { different?: boolean; limit?: number } = {}) {
@@ -30,19 +37,42 @@ export async function openComparison(directory: string) {
   const root = (await git(directory, ["rev-parse", "--show-toplevel"])).replace(/\r?\n$/, "")
   if ((await git(root, ["rev-parse", "--is-inside-work-tree"])).trim() !== "true") throw Error("Open a Git worktree first.")
   const rows = await git(root, ["for-each-ref", "--format=%(objectname)%09%(refname)%09%(symref)", "refs/heads", "refs/remotes"])
-  const branches = rows.split("\n").flatMap(row => {
+  const refs = rows.split("\n").flatMap(row => {
     const [oid, ref, symbolic] = row.split("\t")
-    return ref && !symbolic && oidPattern.test(oid) ? [{ name: ref.replace(/^refs\/(heads|remotes)\//, ""), oid }] : []
+    return ref && !symbolic && oidPattern.test(oid) ? [{ oid, ref }] : []
   })
-  const upstream = await git(root, ["rev-parse", "--symbolic-full-name", "@{upstream}"]).catch(() => "")
-  return { root, branches, upstream: upstream.trim().replace(/^refs\/(heads|remotes)\//, "") }
+  const [upstream, head, remotes] = await Promise.all([
+    git(root, ["rev-parse", "--symbolic-full-name", "@{upstream}"]).catch(() => ""),
+    git(root, ["rev-parse", "--verify", "HEAD"]).catch(() => ""),
+    git(root, ["remote"]),
+  ])
+  const remoteNames = remotes.trim().split("\n").filter(Boolean).sort((a, b) => b.length - a.length)
+  const local = new Map<string, Branch>()
+  const branches: Branch[] = []
+  for (const { oid, ref } of refs) {
+    if (!ref.startsWith("refs/heads/")) continue
+    const name = ref.slice("refs/heads/".length)
+    const branch = { name, oid }
+    local.set(name, branch)
+    branches.push(branch)
+  }
+  for (const { oid, ref } of refs) {
+    if (!ref.startsWith("refs/remotes/")) continue
+    const name = ref.slice("refs/remotes/".length)
+    const remote = remoteNames.find(remote => name.startsWith(`${remote}/`))
+    const counterpart = remote ? local.get(name.slice(remote.length + 1)) : undefined
+    if (counterpart?.oid === oid) (counterpart.aliases ??= []).push(name)
+    else branches.push({ name, oid })
+  }
+  const headOid = head.trim()
+  return { root, branches, headOid: oidPattern.test(headOid) ? headOid : undefined, upstream: upstream.trim().replace(/^refs\/(heads|remotes)\//, "") }
 }
 
-export async function listChanges(root: string, branch: Branch): Promise<ChangedFile[]> {
-  if (!oidPattern.test(branch.oid)) throw Error("Invalid comparison target.")
+export async function listChanges(root: string, branch: Branch, source = workspace): Promise<ChangedFile[]> {
+  const revs = revisions(branch, source)
   const [tracked, others] = await Promise.all([
-    git(root, ["diff", ...diffFlags, "--name-status", "-z", branch.oid, "--"]),
-    git(root, ["ls-files", "--others", "--exclude-standard", "-z"]),
+    git(root, ["diff", ...diffFlags, "--name-status", "-z", ...revs, "--"]),
+    source.mode === "workspace" ? git(root, ["ls-files", "--others", "--exclude-standard", "-z"]) : "",
   ])
   const fields = tracked.split("\0").slice(0, -1)
   const files = new Map<string, ChangedFile>()
@@ -56,12 +86,12 @@ export async function listChanges(root: string, branch: Branch): Promise<Changed
   return [...files.values()].sort((a, b) => a.file.localeCompare(b.file))
 }
 
-export async function previewChange(root: string, branch: Branch, change: ChangedFile) {
-  if (!oidPattern.test(branch.oid)) throw Error("Invalid comparison target.")
+export async function previewChange(root: string, branch: Branch, change: ChangedFile, source = workspace) {
+  const revs = revisions(branch, source)
   const file = path.resolve(root, change.file)
   const relative = path.relative(root, file)
   if (!relative || relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) throw Error("Invalid file path.")
-  if (!change.untracked) return git(root, ["diff", ...previewFlags, branch.oid, "--", change.file], { limit: maxDiff })
+  if (source.mode === "head" || !change.untracked) return git(root, ["diff", ...previewFlags, ...revs, "--", change.file], { limit: maxDiff })
   // Git reports this corner case as a tracked deletion plus an untracked addition.
   const addition = async () => {
     const info = await lstat(file)
@@ -93,8 +123,8 @@ export function diffRows(diff: string): PreviewRow[] {
   return rows
 }
 
-export async function loadComparisonPreview(root: string, branch: Branch, active = () => true) {
-  const files = await listChanges(root, branch)
+export async function loadComparisonPreview(root: string, branch: Branch, active = () => true, source = workspace) {
+  const files = await listChanges(root, branch, source)
   const sections: PreviewSection[] = []
   const deadline = Date.now() + 12_000
   let remaining = 1800
@@ -102,7 +132,7 @@ export async function loadComparisonPreview(root: string, branch: Branch, active
     if (!active() || Date.now() >= deadline) break
     let rows: PreviewRow[] = []
     if (remaining > 0) {
-      try { rows = diffRows(await previewChange(root, branch, file)) }
+      try { rows = diffRows(await previewChange(root, branch, file, source)) }
       catch (error) { rows = [{ kind: "note", text: error instanceof Error ? error.message : "Diff unavailable." }] }
     }
     const limit = Math.min(remaining, 180)

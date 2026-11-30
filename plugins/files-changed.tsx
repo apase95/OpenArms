@@ -4,7 +4,7 @@ import { For, Show, createMemo, onCleanup } from "solid-js"
 import type { TuiPluginApi } from "@opencode-ai/plugin/tui"
 import type { DialogFrame } from "../src/native-skills.ts"
 import type { SkillListRenderer } from "../src/skill-list.ts"
-import { loadComparisonPreview, openComparison, printable, type PreviewSection } from "../src/files-changed.ts"
+import { loadComparisonPreview, openComparison, printable, type ComparisonSource, type PreviewSection } from "../src/files-changed.ts"
 import { colorDiffRows, githubDiffPalette, syntaxColor } from "../src/diff-syntax.ts"
 
 export function installFilesChanged(api: TuiPluginApi, frame: DialogFrame, list: SkillListRenderer) {
@@ -33,35 +33,52 @@ export function installFilesChanged(api: TuiPluginApi, frame: DialogFrame, list:
     const fail = (error: unknown, back = close) => notice("Files changed", error instanceof Error ? error.message : "Comparison failed.", back)
     const token = notice("Files changed", "Reading local Git branches…")
     try {
-      const { root, branches, upstream } = await openComparison(directory)
+      const { root, branches, upstream, headOid } = await openComparison(directory)
       if (!current(token)) return
       if (!branches.length) { notice("Files changed", "No local or remote-tracking branches found."); return }
-      const chooseBranch = () => {
-        const active = show(() => list({ title: "Files changed · Compare with…", placeholder: "Filter branches", offValues: new Set(),
-          initialSelected: Math.max(0, branches.findIndex(branch => branch.name === upstream)),
-          options: branches.map((branch, value) => ({ value, title: branch.name + (branch.name === upstream ? " (upstream)" : "") })),
-          onSelect: option => { if (current(active)) void compare(option.value) },
+      const modes: { source: ComparisonSource; title: string }[] = [
+        { source: { mode: "workspace" }, title: "Workspace · current files, including untracked" },
+      ]
+      if (headOid) modes.push({ source: { mode: "head", oid: headOid }, title: "HEAD commit · compare committed snapshots" })
+      const chooseMode = () => {
+        const active = show(() => list({ title: "Files changed · Compare from…", placeholder: "Filter modes", offValues: new Set(),
+          initialSelected: 0,
+          options: modes.map(({ title }, value) => ({ value, title })),
+          onSelect: option => { if (current(active) && modes[option.value]) chooseBranch(modes[option.value].source) },
         }))
       }
-      const compare = async (index: number) => {
+      const isUpstream = (branch: typeof branches[number]) => branch.name === upstream || branch.aliases?.includes(upstream)
+      const chooseBranch = (source: ComparisonSource) => {
+        const active = show(() => list({ title: "Files changed · Compare with…", placeholder: "Filter branches", offValues: new Set(),
+          initialSelected: Math.max(0, branches.findIndex(isUpstream)),
+          options: branches.map((branch, value) => ({ value,
+            title: branch.name + (isUpstream(branch) ? " (upstream)" : ""),
+          })),
+          onSelect: option => { if (current(active)) void compare(option.value, source) },
+        }), headOid ? chooseMode : close)
+      }
+      const compare = async (index: number, source: ComparisonSource) => {
         const branch = branches[index]
         if (!branch) return
-        const title = `Workspace ↔ ${branch.name}`
+        const from = source.mode === "head" ? `HEAD ${source.oid.slice(0, 7)}` : "Workspace"
+        const title = `${from} ↔ ${branch.name} ${branch.oid.slice(0, 7)}`
+        const back = () => chooseBranch(source)
         const preview = (state: Pick<Parameters<typeof DiffPreview>[0], "result" | "error"> = {}) =>
-          show(() => <DiffPreview api={api} title={title} close={close} back={chooseBranch} fullscreen={fullscreen} {...state} />, chooseBranch, true)
+          show(() => <DiffPreview api={api} title={title} close={close} back={back} fullscreen={fullscreen} {...state} />, back, true)
         const loading = preview()
         try {
-          const result = await loadComparisonPreview(root, branch, () => current(loading))
+          const result = await loadComparisonPreview(root, branch, () => current(loading), source)
           if (current(loading)) preview({ result })
         } catch (error) {
           if (current(loading)) preview({ error: error instanceof Error ? error.message : "Comparison failed." })
         }
       }
-      chooseBranch()
+      if (headOid) chooseMode()
+      else chooseBranch(modes[0].source)
     } catch (error) { if (current(token)) fail(error) }
   }
   const unregister = api.keymap.registerLayer({ commands: [{ name: "openarms.files-changed", title: "Files changed", namespace: "palette",
-    slashName: "files-changed", desc: "Compare workspace files with a local Git branch or remote-tracking branch", run: () => void open() }], bindings: [] })
+    slashName: "files-changed", desc: "Compare workspace files or the HEAD commit with a Git branch", run: () => void open() }], bindings: [] })
   api.lifecycle.onDispose(() => { disposed = true; ++view; unregister() })
 }
 
