@@ -1,7 +1,5 @@
 <p align="center">
-  <img src="assets/OpenArms_Logo_Colored.svg" alt="" width="192">
-</p>
-<p align="center">
+  <img src="assets/OpenArms_Logo_Colored.svg" alt="" width="192"><br>
   <img src="docs/assets/openarms-logo.svg" alt="OpenArms" width="560">
 </p>
 
