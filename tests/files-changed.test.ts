@@ -30,6 +30,9 @@ test("files-changed compares workspace with selectable Git refs without changing
   git("add", ".")
   git("commit", "-qm", "local commit")
   git("branch", "dev")
+  git("update-ref", "refs/remotes/origin/dev", "HEAD")
+  git("update-ref", "refs/remotes/origin/remote-only", "HEAD")
+  git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main")
   await put("src.txt", "staged\n")
   git("add", "src.txt")
   await put("src.txt", "workspace\n")
@@ -47,6 +50,17 @@ test("files-changed compares workspace with selectable Git refs without changing
   const remote = comparison.branches.find(branch => branch.name === "origin/main")!
   const dev = comparison.branches.find(branch => branch.name === "dev")!
   assert.notEqual(dev.oid, remote.oid)
+  assert.deepEqual(dev.aliases, ["origin/dev"])
+  assert.ok(!comparison.branches.some(branch => ["origin/dev", "origin/HEAD"].includes(branch.name)))
+  assert.equal(comparison.branches.find(branch => branch.name === "main")?.oid, dev.oid)
+  assert.equal(comparison.branches.find(branch => branch.name === "origin/remote-only")?.oid, dev.oid)
+  assert.equal(comparison.headOid, git("rev-parse", "HEAD"))
+  const head = { mode: "head", oid: comparison.headOid! } as const
+  assert.deepEqual(await loadComparisonPreview(comparison.root, dev, undefined, head), { total: 0, sections: [] })
+  const committed = await loadComparisonPreview(comparison.root, remote, undefined, head)
+  assert.equal(committed.total, 1)
+  assert.equal(committed.sections[0].file.file, "committed.txt")
+  assert.ok(committed.sections[0].rows.some(row => row.kind === "add" && row.text === "+not pushed"))
   const files = await listChanges(comparison.root, remote)
   assert.deepEqual(files.map(file => [file.status, file.file]), [
     ["A", "committed.txt"], ["D", "gone.txt"], ["M", "long.txt"], ["A", "odd [file].txt"], ["M", "src.txt"],
@@ -67,6 +81,13 @@ test("files-changed compares workspace with selectable Git refs without changing
   assert.deepEqual(await loadComparisonPreview(comparison.root, remote, () => false), { sections: [], total: files.length })
   assert.deepEqual(await readFile(path.join(root, ".git/index")), index)
   assert.equal(git("branch", "--show-current"), "main")
+  git("branch", "--set-upstream-to=origin/dev")
+  const updated = await openComparison(root)
+  assert.equal(updated.upstream, "origin/dev")
+  assert.deepEqual(updated.branches.find(branch => branch.name === "dev")?.aliases, [updated.upstream])
+  // Moving HEAD later must not change an already selected commit comparison.
+  git("commit", "-qm", "new tip")
+  assert.deepEqual(await loadComparisonPreview(root, dev, undefined, head), { total: 0, sections: [] })
   await assert.rejects(previewChange(comparison.root, remote, { status: "A", file: "../outside", untracked: true }), /Invalid file path/)
   assert.deepEqual(diffRows("diff --git a/image b/image\nBinary files a/image and b/image differ\n"), [
     { kind: "note", text: "Binary file: no line diff." },

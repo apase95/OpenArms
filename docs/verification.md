@@ -93,8 +93,10 @@ kiểm tra upstream, commit chưa push, staged/unstaged, file thêm/xóa/ignore 
 Để kiểm tra TUI thủ công, mở OpenCode trong repo thử, gõ `/files-changed`, chọn hai
 nhánh khác nhau và xác nhận preview lớn mở ngay sau khi chọn, không có bảng chọn file.
 Cuộn qua nhiều nhóm file, kiểm tra màu A/M/D, dòng +/- và ngữ cảnh quanh hunk.
-Dùng Back để đổi nhánh; thử cả Page Up và Esc để đóng. Xác nhận session và
-bản nháp vẫn còn. Smoke test Git không thay bước kiểm tra TUI này.
+Trên host đã vá, dùng **Alt+←** và nút **Back** từ preview toàn màn hình: hộp
+chọn nhánh phải trở về chiều cao theo nội dung, không kéo dài đến cuối pane.
+Chọn lại nhánh để xác nhận preview vẫn mở toàn màn hình; thử cả Page Up và Esc
+để đóng. Xác nhận session và bản nháp vẫn còn. Smoke test Git không thay bước kiểm tra TUI này.
 
 <a id="manual-acceptance"></a>
 ## 3. Manual acceptance trước release

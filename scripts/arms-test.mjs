@@ -34,6 +34,7 @@ const scope = [...new Set(files.length ? files : [
 function classify(file) {
   if (path.isAbsolute(file) || file.split(/[\\/]/).includes("..") || /[\x00-\x1f]/.test(file)) throw Error(`Unsafe scope: ${file}`)
   if (/^(docs\/|README\.md$|AGENTS\.md$|process\.md$)/.test(file)) return "docs"
+  if (/^assets\/(?:OpenArms_(?:Logo(?:_Font)?|Signature)_(?:Colored|Light)\.svg|openarms-files-changed\.png|openarms_dialog\.png)$/.test(file)) return "README media"
   if (/^skills\//.test(file)) return "skill-content"
   if (file === "patches/opencode-v1.19.3-transcript.patch") return "pinned OpenCode host patch"
   if (/^(src|plugins|tests|scripts|sandbox|prompts|examples|\.github)\//.test(file)) return "code / automation (including removed legacy paths)"

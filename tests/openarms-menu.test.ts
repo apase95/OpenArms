@@ -4,7 +4,7 @@ import { setImmediate } from "node:timers/promises"
 import { installOpenArmsMenu } from "../src/openarms-menu.ts"
 import type { FeatureID, ProjectFeatures } from "../src/project-features.ts"
 
-function fixture() {
+function fixture(withFilesChanged = false) {
   let dialog: any, onClose: (() => void) | undefined, draft = "existing draft\n", writes = 0
   const commands = new Map<string, any>(), cleanups: Array<() => void> = [], toasts: any[] = []
   const disabled = new Map<string, Set<FeatureID>>(), stores = new Map<string, ProjectFeatures>()
@@ -43,6 +43,7 @@ function fixture() {
   installOpenArmsMenu(api as any, (render, footer) => ({ ...render() as any, footer }), {
     features: getStore, skills: () => ({ read: async () => [], set: async () => [] }),
     skillList: props => api.ui.DialogSelect(props),
+    openFilesChanged: withFilesChanged ? back => api.ui.dialog.replace(() => ({ title: "Files Changed", back })) : undefined,
   })
   return { api, commands, toasts, disabled, getStore, state, route,
     get dialog() { return dialog }, get draft() { return draft }, get writes() { return writes },
@@ -70,6 +71,23 @@ test("only /arms-skills is registered and opens the full menu; feature actions a
   f.dialog.footer.back(); assert.equal(f.dialog.title, "OpenArms features")
   f.dialog.footer.back(); assert.equal(f.dialog.title, "OpenArms")
   f.dialog.footer.done(); assert.equal(f.dialog, undefined)
+})
+
+test("the OpenArms menu opens Files Changed and its Back callback returns to the menu", async () => {
+  const f = fixture(true)
+  for (const feature of ["skills-management", "output-compaction", "compact-transcript"] as const) {
+    await f.getStore("/project").set(feature, false)
+  }
+  f.open()
+  assert.ok(f.dialog.options.some((row: any) => row.value === "files-changed" && row.title === "Files Changed"))
+  const staleSelect = f.dialog.onSelect
+  await f.select("files-changed")
+  assert.equal(f.dialog.title, "Files Changed")
+  staleSelect({ value: "features" })
+  assert.equal(f.dialog.title, "Files Changed")
+  f.dialog.back()
+  assert.equal(f.dialog.title, "OpenArms")
+  assert.equal(f.draft, "existing draft\n")
 })
 
 test("the single entrypoint still reaches skill REQUEST and output status without secondary commands", async () => {

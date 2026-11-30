@@ -1,93 +1,71 @@
 <p align="center">
-  <img src="docs/assets/openarms-logo.svg" alt="OpenArms logo" width="560">
+  <img src="assets/OpenArms_Logo_Colored.svg" alt="" width="192">
+</p>
+<p align="center">
+  <img src="docs/assets/openarms-logo.svg" alt="OpenArms" width="560">
 </p>
 
-# OpenArms
+[![Docs](https://img.shields.io/badge/docs-OpenArms-blue?style=for-the-badge)](docs/README.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](#license)
 
-**Native skill browser + output compactor cho OpenCode.**
+**OpenArms adds skill management, shorter tool output, and Git diff previews to [OpenCode](https://opencode.ai/).**
 
-- `/arms-skills`: mở **Skills management / Output compaction / Features**.
-- `/files-changed`: [xem diff cục bộ theo nhánh đích](docs/features.md#files-changed), không gọi model.
-  Vào **Features** → chọn chức năng → **ON / OFF** theo project, mặc định ON.
-  Vào **Skills management** → tên skill theo Alphabet → **ON / OFF / REQUEST**.
-  OFF từng skill chặn native skill calls; REQUEST chỉ append yêu cầu vào draft.
-  `/skills` vẫn là lệnh native của OpenCode, không bị plugin thay thế.
-- Output compactor: rút gọn tool text, giữ đường truy xuất original khi output thay đổi.
+<p align="center">
+  <img src="assets/openarms_dialog.png" alt="OpenArms menu with Skills management, Output compaction, Files Changed, and Features" width="420">
+</p>
 
-OpenCode vẫn sở hữu model, agent loop, loading và permissions. OpenArms không tự gửi
-prompt, đổi model hay quản lý conversation. Request trong draft không chứng minh model
-đã load/tuân thủ skill. Phạm vi và giới hạn được mô tả tại [docs](docs/README.md).
+## Features
 
-<a id="cai-dat"></a>
-## Cài đặt
+| What you want to do | Where to go | What you get |
+|---|---|---|
+| Turn a skill on or off, or request it | `/arms-skills` → **Skills management** | Browse OpenCode's skill catalog and choose **ON**, **OFF**, or **REQUEST** for the current project. |
+| Read build or test results without scrolling through the full log | `/arms-skills` → **Output compaction** | OpenArms can shorten supported tool output. If it saves the original successfully, you can look it up later. |
+| Check changes against a branch | `/files-changed` or `/arms-skills` → **Files Changed** | Choose **Workspace** to include local edits and untracked files that are not ignored, or **HEAD commit** to compare only committed snapshots. No fetch, checkout, or model call. |
+| Turn features on or off for a project | `/arms-skills` → **Features** | Control Skills management, Output compaction, and Compact transcript where supported. The menu stays available even if all features are off. |
 
-Cần OpenCode có public TUI/native-skill APIs tương thích và Node đáp ứng
-[`package.json` engines](package.json) cho development checks. Dependency được pin;
-không có cam kết tương thích mọi host version. Nếu đang dùng 0.1, đọc
-[Migration](docs/migration.md) trước khi thay runtime.
+## Installation
+
+Use an OpenCode version with compatible TUI and native skill APIs. To install dependencies and run checks, use a Node.js version listed in [`package.json`](package.json). If you use OpenArms 0.1, read the [migration guide](docs/migration.md) before switching.
+
+**1. Clone the branch and print the plugin paths**
 
 ```bash
-git clone https://github.com/apase95/OpenArms.git
+git clone --branch refactor/openarms-v0.2 https://github.com/apase95/OpenArms.git
 cd OpenArms
 npm ci
-```
-
-Giữ checkout ở vị trí ổn định. In các fragments với URLs đúng checkout hiện tại:
-
-```bash
 node scripts/opencode-link.mjs
 ```
 
-Lệnh chỉ kiểm tra hai entry files và in JSON, không đọc/ghi global config hoặc tự deploy.
-Output có hai keys `opencode.json` và `tui.json`: lấy fragment tương ứng bên trong để
-merge vào từng file, **không** dán cả object output vào một config. Không redirect output
-đè global config. **Merge** server entry vào `opencode.json`, giữ plugins khác:
+Keep the checkout in a stable location. `opencode-link.mjs` **only prints JSON**. It does not change your config files or install plugins.
 
-```json
-{
-  "plugin": [
-    "file:///absolute/path/to/OpenArms/plugins/skill-router-server.ts"
-  ]
-}
-```
+**2. Add each plugin to the right OpenCode config file**
 
-Merge TUI entry vào `tui.json` riêng:
+| Config file | Entry to add to `plugin` |
+|---|---|
+| `opencode.json` | `file:///…/OpenArms/plugins/skill-router-server.ts` |
+| `tui.json` | `file:///…/OpenArms/plugins/skill-router-tui.tsx` |
 
-```json
-{
-  "plugin": [
-    "file:///absolute/path/to/OpenArms/plugins/skill-router-tui.tsx"
-  ]
-}
-```
+Use the full URLs printed by the script. Add each entry to the matching file and keep your existing plugins. Do not paste the full output into one file or use it to overwrite a config file. For skill management, the server and TUI must share the same local filesystem.
 
-Thay absolute paths đúng checkout, rồi restart client/server đang nạp plugin. Không cần
-copy runtime vào global config: sửa source → chạy checks → restart host để test trực tiếp.
-Đổi branch hoặc uncommitted edits cũng đổi code nạp lần sau; không có hot reload được bảo đảm.
-Không có script tự ghi config, copy credentials hay dọn database người dùng. Cách tháo nối
-và làm sạch legacy có tại [Migration](docs/migration.md#checkout-link).
+**3. Restart OpenCode**
 
-## Dùng ngay
+Restart the client and server that load the plugins. OpenCode reads the plugins from your checkout. Switching branches or editing source files can change what loads on the next restart. See [how to unlink the plugins or roll back](docs/migration.md#checkout-link).
 
-1. Thêm skill native theo [Skills](docs/skills.md#library).
-2. Mở `/arms-skills` → **Features** để bật/tắt cả chức năng; **Skills management** để chọn
-   skill → **ON / OFF / REQUEST**. Chỉ một lệnh vào menu tổng, vẫn tôn trọng feature OFF.
-   Cần server/TUI local cùng filesystem. Xem [Feature controls](docs/features.md) trước khi
-   OFF quản lý skill: thao tác này ngừng opt-outs của OpenArms, không deny mọi native skill.
-3. **REQUEST** → review draft ở normal mode rồi tự gửi. **ON** sau OFF có thể cần restart
-   để refresh native permission cache; không tự bỏ deny của người dùng. Chi tiết ở [Skills](docs/skills.md#project-switches).
-4. Khi tool output bị rút gọn, tra markers/log theo [Output](docs/output.md).
+## Quick start
 
-Logs có thể chứa dữ liệu nhạy cảm. Không share/commit raw artifacts; xem privacy và
-retention tại trang Output trước khi sử dụng với source/credentials quan trọng.
+1. **Review a Git diff:** Open a Git worktree, run `/files-changed`, choose **HEAD commit**, and pick a target branch. Use **Workspace** to include local edits and untracked files.
+2. **Browse skills:** Install a skill using the [native skill guide](docs/skills.md#library). Open `/arms-skills` → **Skills management**. **REQUEST** adds a request to your draft. Review it and send it yourself. **ON** does not grant new permissions or remove a denial set in OpenCode.
+3. **Find the original output:** When output is shortened, use the [guide to markers and logs](docs/output.md). Logs may contain sensitive data. Do not share or commit raw output files.
 
-## Đọc tiếp theo vai trò
+OpenCode still controls the model, agent loop, skill loading, and native permissions. OpenArms does not send prompts or manage conversations.
 
-- **Người dùng:** [Docs index](docs/README.md) → [Features](docs/features.md) → Skills → Output.
-- **Người nghiệm thu:** [Verification](docs/verification.md) — evidence, phần chưa kiểm chứng, checklist.
-- **Contributor:** [Architecture](docs/architecture.md) → [Development](docs/development.md).
-- **Nâng cấp:** [Migration](docs/migration.md) — config, data preservation, deploy và rollback.
+## Learn more
+
+- [Features](docs/features.md) — project settings, Git diffs, keyboard shortcuts, and the optional host patch.
+- [Skills](docs/skills.md) · [Output](docs/output.md) — permissions, drafts, tool output, and logs.
+- [Architecture](docs/architecture.md) · [Verification](docs/verification.md) — what the host and plugin each do, and how to check them.
+- [Migration](docs/migration.md) — how to upgrade, unlink, or roll back.
 
 ## License
 
-Engine dùng [MIT](LICENSE). Repo không kèm thư viện skill; skill cài riêng giữ license riêng.
+OpenArms uses the [MIT License](LICENSE). It does not ship with a skill library. Skills you install separately keep their own licenses.

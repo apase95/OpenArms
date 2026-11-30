@@ -14,6 +14,7 @@ Sau khi restart cả client/server để nạp cùng checkout, gõ **`/arms-skil
 OpenArms
   Skills management
   Output compaction
+  Files Changed
   Features
 ```
 
@@ -38,8 +39,15 @@ vẫn tôn trọng feature OFF. `/skills` thuộc OpenCode, hoạt động theo 
 <a id="files-changed"></a>
 ### `/files-changed`
 
-Mở từ một worktree Git cục bộ. Lọc và chọn nhánh local hoặc remote-tracking;
-upstream được chọn sẵn nếu có. Chọn nhánh là mở ngay preview cuộn được, sát bốn
+Mở trực tiếp bằng `/files-changed` hoặc từ `/arms-skills` → **Files Changed**.
+Cả hai mở cùng chức năng trong worktree Git cục bộ. Nếu vào từ `/arms-skills`,
+**Back** ở màn hình đầu của Files Changed quay lại menu OpenArms. Chọn **Workspace** (mặc định) hoặc **HEAD commit**,
+rồi lọc và chọn nhánh local hoặc remote-tracking. Upstream được chọn sẵn nếu có.
+Nếu local và remote-tracking cùng tên nhánh và cùng commit, menu chỉ hiện tên
+local (ví dụ `dev`, không thêm `· origin/dev`). Dòng gộp vẫn được đánh dấu
+`(upstream)` nếu ref ẩn là upstream. Nếu lệch commit hoặc không có nhánh local
+tương ứng, remote-tracking vẫn hiện riêng.
+Chọn nhánh là mở ngay preview cuộn được, sát bốn
 mép pane khi host có bản vá OpenArms (bản gốc dùng dialog `xlarge`). Các file xếp
 nối tiếp trong cùng màn hình, mỗi file có khung và tiêu đề riêng; không có bước chọn file. **Back** đổi nhánh, **Page Up** hoặc **Esc** đóng preview mà
 không rời phiên chat.
@@ -49,9 +57,18 @@ GitHub, chọn bản sáng/tối theo OpenCode: nền xanh lá cho dòng thêm, 
 Cú pháp được tô cục bộ theo đuôi file (ví dụ Java, Kotlin, XML, TypeScript); file
 không hỗ trợ vẫn hiện dạng văn bản thường. Màu vàng đánh dấu file sửa, không tô
 vàng các dòng ngữ cảnh.
-So workspace trực tiếp với đầu nhánh đích, không dùng merge-base: thấy cả commit
-chưa push, thay đổi chưa commit và file mới không bị ignore. Nếu cùng đường dẫn
-vừa bị Git coi là xóa vừa tồn tại dưới dạng untracked, preview hiện hai đoạn xóa/thêm.
+Cả hai chế độ so trực tiếp với tip nhánh đích, không dùng merge-base. Tiêu đề
+hiện chế độ và short SHA của commit được dùng.
+
+- **Workspace**: so file đang có trên đĩa với snapshot của nhánh đích, gồm cả
+  khác biệt đã commit và chỉnh sửa local. Nếu một file đã stage rồi lại sửa
+  tiếp, preview dùng nội dung hiện tại, không hiện riêng bản staged. File mới
+  untracked được tính nếu không bị ignore. Nếu cùng đường dẫn vừa bị Git coi là
+  xóa vừa tồn tại dưới dạng untracked, preview hiện hai đoạn xóa/thêm.
+- **HEAD commit**: so snapshot đã commit ở HEAD với snapshot của nhánh đích,
+  bỏ qua staged, unstaged và untracked. Nếu hai snapshot giống nhau, kết quả
+  là 0 file dù workspace có chỉnh sửa. Kết quả không cho biết hai nhánh có cùng
+  lịch sử hay không.
 Theo cách trình bày [Files changed của GitHub](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request), mỗi file chỉ hiện các hunk và tối đa ba dòng ngữ cảnh quanh mỗi vùng thay đổi ([`git diff --unified=3`](https://git-scm.com/docs/git-diff)). File thêm/xóa có thể hiện cả nội dung vì mọi dòng đều thay đổi. File binary không có diff theo dòng. Preview có giới hạn 100 file, 180 dòng mỗi file, 1.800 dòng tổng và 256 KiB mỗi lệnh diff; báo khi nội dung bị rút gọn.
 
 Không gọi model, không fetch, không checkout, không sửa index. Các nhánh remote-tracking

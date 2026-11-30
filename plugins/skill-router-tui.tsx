@@ -13,8 +13,8 @@ export default {
   async tui(api) {
     const frame = skillDialogFrame(api)
     const list = skillListRenderer(api)
-    installOpenArmsMenu(api, frame, { skillList: list })
-    installFilesChanged(api, frame, list)
+    const filesChanged = installFilesChanged(api, frame, list)
+    installOpenArmsMenu(api, frame, { skillList: list, openFilesChanged: filesChanged.open })
     const host = globalThis as typeof globalThis & Record<symbol, unknown>
     const read = (root: string) => featureEnabled(projectFeatures(root), "compact-transcript")
     host[transcriptBridge] = read
