@@ -2,4 +2,6 @@
 
 Read [RULES.md](RULES.md) before changing the Pi integration, state paths, product scope, or tool permissions. Use [SKILL.md](SKILL.md) to find optional development workflows.
 
-This branch is staged for importing Pi v1.8.0. Once imported, follow the applicable upstream instructions for building and testing. Keep the standalone OpenArms entry point and state isolation verifiable alongside stock Pi.
+- For milestone planning, start with [the roadmap](docs/roadmap.md). For integration and state ownership, read [the architecture](docs/architecture.md).
+- Keep system-facing instructions in English. Update both language versions of public pages under `docs/` together and check their links.
+- After importing Pi, follow applicable upstream package instructions and run the tests that cover the changed behavior. Verify CLI/TUI and mode changes in a Linux terminal; verify state-path changes alongside stock Pi. Report what ran and what remains unverified.

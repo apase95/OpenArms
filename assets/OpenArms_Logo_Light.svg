@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-labelledby="title">
+  <title id="title">Mascot OpenArms</title>
+
+  <g fill="#000000">
+    <!-- Thân và hai tay -->
+    <rect x="403" y="194" width="447" height="547"></rect>
+    <path d="M403 518H298V457H202V406H236V353H146V520H240V586H403Z"></path>
+    <path d="M850 518H954V457H1047V406H1017V353H1105V520H1012V586H850Z"></path>
+
+    <!-- Bốn xúc tu -->
+    <path d="M403 740H463V867H397V1055H245V965H299V1000H337V806H403Z"></path>
+    <path d="M527 740H586V940H519V994H537V975H576V1041H461V887H527Z"></path>
+    <path d="M667 740H726V925H784V1106H641V1025H693V1057H727V984H667Z"></path>
+    <path d="M789 740H850V803H918V935H943V902H986V993H860V863H789Z"></path>
+  </g>
+
+  <!-- Hai mảng màu bên trong khung mặt -->
+  <rect x="470" y="262" width="313" height="411" fill="#E8E8E8"></rect>
+  <rect x="470" y="425" width="313" height="248" fill="#B7B7B7"></rect>
+
+  <!-- Mắt -->
+  <g fill="#000000">
+    <rect x="567" y="313" width="30" height="63"></rect>
+    <rect x="657" y="313" width="30" height="63"></rect>
+  </g>
+</svg>
