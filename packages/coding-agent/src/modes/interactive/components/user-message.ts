@@ -72,14 +72,15 @@ export class UserMessageComponent extends Container {
 	}
 
 	override render(width: number): readonly string[] {
-		const lines = super.render(width);
+		const inset = width >= 8;
+		const lines = super.render(inset ? width - 3 : width);
 		if (lines.length === 0) {
 			return lines;
 		}
 
 		// Container output is shared across frames; copy it once per change instead of mutating it.
 		if (this.zoneLines?.source !== lines) {
-			const zoned = [...lines];
+			const zoned = inset ? lines.map((line) => ` ${theme.fg("accent", "▌")}${line} `) : [...lines];
 			zoned[0] = OSC133_ZONE_START + zoned[0];
 			zoned[zoned.length - 1] = OSC133_ZONE_END + OSC133_ZONE_FINAL + zoned[zoned.length - 1];
 			this.zoneLines = { source: lines, lines: zoned };
