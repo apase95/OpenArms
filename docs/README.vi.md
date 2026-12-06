@@ -2,7 +2,9 @@
 
 [English](README.md)
 
-OpenArms đang chuẩn bị nhập Pi v1.8.0. Tài liệu mô tả thiết kế dự kiến; CLI chưa cài được.
+OpenArms là CLI/TUI local build từ mã nguồn, dựa trên Pi v1.8.0.
+
+- [Hướng dẫn terminal](terminal.vi.md) — cài đặt, Plan/Build, footer, checklist và kết quả tool.
 
 - [Tổng quan dự án](project.vi.md) — đối tượng sử dụng, phạm vi và tiêu chí thành công.
 - [Lộ trình](roadmap.vi.md) — các mốc, trạng thái và tiêu chí nghiệm thu.

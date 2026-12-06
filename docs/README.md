@@ -2,7 +2,9 @@
 
 [Tiếng Việt](README.vi.md)
 
-OpenArms is preparing to import Pi v1.8.0. The documentation describes the target design, not an installable CLI.
+OpenArms is a source-built local CLI/TUI based on Pi v1.8.0.
+
+- [Terminal guide](terminal.md) — setup, Plan/Build, footer, checklist, and tool output.
 
 - [Project overview](project.md) — audience, scope, and success criteria.
 - [Roadmap](roadmap.md) — milestones, status, and acceptance checks.
