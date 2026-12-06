@@ -8,7 +8,16 @@ OpenArms is a local-first terminal coding harness in development, with [Pi v1.8.
 
 ## Project status
 
-The repository currently contains the project design and roadmap. The Pi source import is pending, so there is no `openarms` CLI to install yet. The former OpenCode integration and its setup instructions are available in the [rollback snapshot](https://github.com/apase95/OpenArms/tree/snapshot-2026-12-06-07a415e).
+The integration worktree contains a runnable Linux build of the Pi-based CLI. The former OpenCode integration and its setup instructions are available in the [rollback snapshot](https://github.com/apase95/OpenArms/tree/snapshot-2026-12-06-07a415e).
+
+```sh
+npm ci --ignore-scripts
+npm run hydrate:model-data
+npm run build:offline
+./packages/coding-agent/dist/bundle/cli.js --help
+```
+
+To use `openarms` alongside `pi`, put a symlink named `openarms` to the bundled CLI in your personal `PATH`. Use a symlink rather than installing both packages in the same npm prefix while they share the upstream package name.
 
 ## First milestone
 
