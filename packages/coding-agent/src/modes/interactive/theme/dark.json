@@ -3,7 +3,8 @@
 	"name": "dark",
 	"appearance": "dark",
 	"vars": {
-		"text": "okhsl(234 3% 89%)",
+		"text": "#dedfe2",
+		"aqua": "#5095e8",
 		"muted": "okhsl(229 6% 67%)",
 		"violet": "okhsl(295 50% 67%)",
 		"blue": "okhsl(232 54% 67%)",
@@ -13,9 +14,9 @@
 		"blueBg": "okhsl(233 41% 24%)"
 	},
 	"colors": {
-		"accent": "violet",
+		"accent": "aqua",
 		"border": "okhsl(231 57% 65%)",
-		"borderAccent": "okhsl(295 53% 64%)",
+		"borderAccent": "aqua",
 		"borderMuted": "okhsl(229 8% 53%)",
 		"success": "green",
 		"error": "red",

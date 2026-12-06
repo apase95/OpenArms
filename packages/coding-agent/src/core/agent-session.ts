@@ -746,6 +746,9 @@ export class AgentSession {
 		{ toolCall, args }: BeforeToolCallContext,
 		parentToolCallId?: string,
 	): Promise<BeforeToolCallResult | undefined> {
+		if (!this._allowsWorkspaceTool(toolCall.name)) {
+			return { block: true, reason: "This tool is disabled in Plan mode. Use /build to enable changes." };
+		}
 		const runner = this._extensionRunner;
 		if (!runner.hasHandlers("tool_call")) {
 			return undefined;
@@ -1594,6 +1597,29 @@ export class AgentSession {
 		return this.agent.state.tools.map((t) => t.name);
 	}
 
+	// An unset mode preserves Pi's programmatic session behavior.
+	private _workspaceMode?: "plan" | "build";
+	private _buildToolNames: string[] = [];
+
+	get workspaceMode(): "plan" | "build" | undefined {
+		return this._workspaceMode;
+	}
+	setWorkspaceMode(mode: "plan" | "build"): boolean {
+		if (mode === this._workspaceMode) return true;
+		if (!this.isIdle || this.isBashRunning) return false;
+		if (mode === "plan" || this._workspaceMode === undefined) this._buildToolNames = this.getActiveToolNames();
+		this._workspaceMode = mode;
+		this._setActiveTools(this._buildToolNames);
+		return true;
+	}
+
+	private _allowsWorkspaceTool(name: string): boolean {
+		if (this._workspaceMode !== "plan") return true;
+		const baseDefinition = this._baseToolDefinitions.get(name);
+		return (name === "read" || name === "grep" || name === "find" || name === "ls") &&
+			baseDefinition !== undefined && this._toolDefinitions.get(name)?.definition === baseDefinition;
+	}
+
 	/** Get the names of the tools that tools can call through `ctx.executeTool()`. */
 	getCallableToolNames(): string[] {
 		return this._getCallableTools().map((t) => t.name);
@@ -1676,6 +1702,7 @@ export class AgentSession {
 	 */
 	private _getCallableTools(active: ReadonlySet<string> = new Set(this.getActiveToolNames())): AgentTool[] {
 		return [...this._toolRegistry.values()].filter((tool) => {
+			if (!this._allowsWorkspaceTool(tool.name)) return false;
 			const exposure = this._getToolExposure(tool.name);
 			return exposure === "codemode" || exposure === "deferred" || (exposure === "direct" && active.has(tool.name));
 		});
@@ -1695,7 +1722,9 @@ export class AgentSession {
 		const kept = this.getActiveToolNames().filter((name) => requested.has(name));
 		const tools = [...new Set([...kept, ...requested])].flatMap((name) => {
 			const tool = this._toolRegistry.get(name);
-			return tool && this._getToolExposure(name) !== "hidden" && this._isActivatable(name) ? [tool] : [];
+			return tool && this._allowsWorkspaceTool(name) && this._getToolExposure(name) !== "hidden" && this._isActivatable(name)
+				? [tool]
+				: [];
 		});
 		const hooks = tools.flatMap((tool) => {
 			const entry = this._toolDefinitions.get(tool.name);
@@ -3721,7 +3750,7 @@ export class AgentSession {
 		const previousActivatedOnRegistration = new Set(
 			[...this._toolRegistry.keys()].filter((name) => this._isActivatedOnRegistration(name)),
 		);
-		const previousActiveToolNames = this.getActiveToolNames();
+		const previousActiveToolNames = this._workspaceMode === "plan" ? this._buildToolNames : this.getActiveToolNames();
 		const allowedTools = this._allowedTools;
 
 		const registeredTools = this._extensionRunner.getAllRegisteredTools();
@@ -3812,7 +3841,9 @@ export class AgentSession {
 		// Pending tools that are registered now become active.
 		nextActiveToolNames.push(...this._pendingToolNames);
 
-		this._setActiveTools([...new Set(nextActiveToolNames)]);
+		const next = [...new Set(nextActiveToolNames)];
+		if (this._workspaceMode === "plan") this._buildToolNames = next;
+		this._setActiveTools(next);
 	}
 
 	/** Whether activating the tool declares it to the model. */
@@ -4069,6 +4100,7 @@ export class AgentSession {
 		onChunk?: (chunk: string) => void,
 		options?: { excludeFromContext?: boolean; id?: string; operations?: BashOperations },
 	): Promise<BashResult> {
+		if (this._workspaceMode === "plan") throw new Error("Shell commands are disabled in Plan mode.");
 		const abortController = new AbortController();
 		this._bashAbortControllers.add(abortController);
 

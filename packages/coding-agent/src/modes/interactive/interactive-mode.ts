@@ -1171,7 +1171,7 @@ export class InteractiveMode {
 		if (this.shouldShowStartupHeader()) {
 			const showDetails = this.shouldShowStartupDetails();
 			const withLogo = (hints: string) =>
-				`${openArmsLogo()}\n${theme.fg("accent", "OpenArms")} ${theme.fg("dim", `v${this.version}`)}\n${hints}`;
+				`${openArmsLogo()}\n\n${theme.fg("accent", "OpenArms")} ${theme.fg("dim", "v0.1.0")}\n${hints}`;
 
 			// Build startup instructions using keybinding hint helpers
 			const hint = (keybinding: AppKeybinding, description: string) => keyHint(keybinding, description);
@@ -2171,6 +2171,7 @@ export class InteractiveMode {
 	 * Initialize the extension system with TUI-based UI context.
 	 */
 	private async bindCurrentSessionExtensions(): Promise<void> {
+		if (!this.session.workspaceMode) this.session.setWorkspaceMode("plan");
 		const uiContext = this.createExtensionUIContext();
 		await this.session.bindExtensions({
 			uiContext,
@@ -3319,6 +3320,9 @@ export class InteractiveMode {
 		this.defaultEditor.onCtrlD = () => this.handleCtrlD();
 		this.defaultEditor.onAction("app.suspend", () => this.handleCtrlZ());
 		this.defaultEditor.onAction("app.thinking.cycle", () => this.cycleThinkingLevel());
+		this.defaultEditor.onAction("app.workspaceMode.toggle", () => {
+			this.switchWorkspaceMode(this.session.workspaceMode === "plan" ? "build" : "plan");
+		});
 		this.defaultEditor.onAction("app.model.cycleForward", () => this.cycleModel("forward"));
 		this.defaultEditor.onAction("app.model.cycleBackward", () => this.cycleModel("backward"));
 
@@ -3456,6 +3460,11 @@ export class InteractiveMode {
 			if (text === "/copy") {
 				await this.handleCopyCommand();
 				this.editor.setText("");
+				return;
+			}
+			if (text === "/plan" || text === "/build") {
+				this.editor.setText("");
+				this.switchWorkspaceMode(text === "/plan" ? "plan" : "build");
 				return;
 			}
 			if (text === "/name" || text.startsWith("/name ")) {
@@ -7264,7 +7273,19 @@ export class InteractiveMode {
 		this.ui.requestRender();
 	}
 
+	private switchWorkspaceMode(mode: "plan" | "build"): void {
+		if (this.bashComponent || !this.session.setWorkspaceMode(mode)) {
+			this.showWarning("Wait for the current operation to finish before switching modes.");
+			return;
+		}
+		this.ui.requestRender();
+	}
+
 	private async handleBashCommand(command: string, excludeFromContext = false): Promise<void> {
+		if (this.session.workspaceMode === "plan") {
+			this.showWarning("Shell commands are disabled in Plan mode. Use /build to enable them.");
+			return;
+		}
 		const extensionRunner = this.session.extensionRunner;
 
 		// Emit user_bash event to let extensions intercept

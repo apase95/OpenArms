@@ -195,6 +195,10 @@
       "$ref": "#/$defs/KeybindingValue",
       "description": "Scroll viewport to bottom"
     },
+    "app.workspaceMode.toggle": {
+      "$ref": "#/$defs/KeybindingValue",
+      "description": "Switch between Plan and Build modes"
+    },
     "app.interrupt": {
       "$ref": "#/$defs/KeybindingValue",
       "description": "Cancel or abort"

@@ -161,7 +161,7 @@ export class AssistantMessageComponent extends Container {
 						"text",
 						text,
 						() =>
-							new Markdown(text, this.outputPad, 0, this.markdownTheme, undefined, {
+							new Markdown(text, this.outputPad, 0, this.markdownTheme, { color: (value) => theme.fg("text", value) }, {
 								transform: createMarkdownTransform(
 									"assistant",
 									() => this.isStreaming,

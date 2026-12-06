@@ -283,7 +283,9 @@ export class FooterComponent implements Component {
 		const remainder = statsLine.slice(statsLeft.length); // padding + rightSide
 		const dimRemainder = theme.fg("dim", remainder);
 
-		const pwdLine = truncateToWidth(theme.fg("dim", pwd), width, theme.fg("dim", "..."));
+		const mode = this.session.workspaceMode;
+		const cwdWithMode = mode ? `${theme.fg("accent", `[${mode.toUpperCase()}]`)} ${theme.fg("dim", pwd)}` : theme.fg("dim", pwd);
+		const pwdLine = truncateToWidth(cwdWithMode, width, theme.fg("dim", "..."));
 		const lines = [pwdLine, dimStatsLeft + dimRemainder];
 
 		// Add extension statuses on a single line, sorted by key alphabetically
