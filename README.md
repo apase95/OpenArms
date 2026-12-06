@@ -6,7 +6,7 @@ OpenArms is moving from an OpenCode plugin to a standalone, local-first coding h
 
 ## Project status
 
-This checkout still contains the legacy OpenCode integration. The Pi-based `openarms` command is not available here yet. For the previous implementation and its setup instructions, see the [rollback snapshot](https://github.com/apase95/OpenArms/tree/snapshot-2026-12-06-07a415e).
+This repository is ready for the Pi source import. The `openarms` command is not available yet. The previous OpenCode implementation and setup instructions are in the [rollback snapshot](https://github.com/apase95/OpenArms/tree/snapshot-2026-12-06-07a415e).
 
 ## First milestone
 
