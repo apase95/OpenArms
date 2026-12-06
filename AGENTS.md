@@ -1,5 +1,14 @@
 # Repository development guidance
 
+OpenArms is transitioning to a standalone Pi-based CLI. Read [RULES.md](RULES.md)
+before changing product scope, Pi integration, state paths, or tool permissions.
+For optional development workflows, consult [SKILL.md](SKILL.md).
+
+## Legacy checkout
+
+Until Pi is imported, the source tree and verification commands below apply to the
+OpenCode integration. Do not describe planned CLI behavior as implemented.
+
 OpenArms has native skills, output compaction and an optional compact transcript host patch.
 The explicit project-skill decision permits deny-only ON/OFF preferences in
 `.openarms/skills.json`, native in-memory permission denies and a skill before-hook.

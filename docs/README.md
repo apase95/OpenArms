@@ -1,14 +1,18 @@
-# OpenArms — bắt đầu từ đây
+# OpenArms — tài liệu
+
+Hướng phát triển hiện tại là CLI/TUI dựa trên Pi v1.8.0. Xem [README dự án](../README.md) để biết trạng thái chuyển đổi và [quy tắc dự án](../RULES.md) để biết các quyết định đã chốt.
+
+## Tài liệu tích hợp OpenCode cũ
 
 OpenArms 0.2 có hai chức năng: **trình duyệt skill native** và **rút gọn tool output**
-cho OpenCode. [README dự án](../README.md) chứa hướng dẫn cài đặt; phần dưới giúp bạn
+cho OpenCode. [Snapshot cũ](https://github.com/apase95/OpenArms/tree/snapshot-2026-12-06-07a415e) chứa hướng dẫn cài đặt; phần dưới giúp bạn
 chọn đúng tài liệu, không cần đọc toàn bộ cây thư mục.
 
 ## Chọn lộ trình
 
 | Bạn muốn… | Đọc theo thứ tự |
 |---|---|
-| Sử dụng lần đầu | [Cài đặt](../README.md#cai-dat) → [Features](features.md) → [Skills](skills.md) → [Output và logs](output.md) |
+| Sử dụng lần đầu | [Cài đặt bản cũ](https://github.com/apase95/OpenArms/tree/snapshot-2026-12-06-07a415e) → [Features](features.md) → [Skills](skills.md) → [Output và logs](output.md) |
 | Nâng cấp bản cũ | [Migration](migration.md) → [Nghiệm thu](verification.md#manual-acceptance) |
 | Kiểm tra kết quả bàn giao | [Trạng thái kiểm chứng](verification.md#evidence) → [Checklist nghiệm thu](verification.md#manual-acceptance) |
 | Sửa code / xây tính năng | [Kiến trúc](architecture.md) → [Development](development.md) → [Verification](verification.md) |
