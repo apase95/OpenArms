@@ -21,7 +21,8 @@ graphify-out/
 /.pi/
 /.pi.json
 /skills/
-dist/
+
+# Build artifacts and generated model catalog
 .artifacts/
 *.tsbuildinfo
 packages/ai/src/providers/data/
@@ -29,3 +30,7 @@ packages/ai/src/providers/.model-generation-*/
 packages/coding-agent/binaries/
 packages/env/bin/
 packages/env/daemon/target/
+
+# Local planning notes
+/superpowers/*
+/docs/superpowers/*
