@@ -1168,8 +1168,19 @@ export class InteractiveMode {
 		// Add header with keybindings from config (unless silenced)
 		if (this.shouldShowStartupHeader()) {
 			const showDetails = this.shouldShowStartupDetails();
-			const withLogo = (hints: string) =>
-				`${openArmsLogo()}\n\n${theme.fg("accent", "OpenArms")} ${theme.fg("dim", "v0.1.0")}\n${hints}`;
+			const withLogo = (body: string) => {
+				const logo = openArmsLogo().split("\n");
+				const info = `${theme.fg("accent", "OpenArms")} ${theme.fg("dim", "v0.1.0")}\n${body}`;
+				const lines = info.split("\n");
+				const offset = Math.max(...logo.map(visibleWidth)) + 2;
+				if (offset + Math.max(...lines.map(visibleWidth)) + 2 > this.ui.terminal.columns) {
+					return `${logo.join("\n")}\n\n${info}`;
+				}
+				return Array.from({ length: Math.max(logo.length, lines.length) }, (_, i) => {
+					const art = logo[i] ?? "";
+					return lines[i] ? art + " ".repeat(offset - visibleWidth(art)) + lines[i] : art;
+				}).join("\n");
+			};
 
 			// Build startup instructions using keybinding hint helpers
 			const hint = (keybinding: AppKeybinding, description: string) => keyHint(keybinding, description);
@@ -1215,8 +1226,8 @@ export class InteractiveMode {
 			const onboarding = () =>
 				theme.fg("dim", "OpenArms can explain its features and look up its documentation.");
 			const header = new BuiltInHeader(
-				() => `${withLogo(compactInstructions())}\n${compactOnboarding()}\n\n${onboarding()}`,
-				() => `${withLogo(expandedInstructions())}\n\n${onboarding()}`,
+				() => withLogo(`${compactInstructions()}\n${compactOnboarding()}\n\n${onboarding()}`),
+				() => withLogo(`${expandedInstructions()}\n\n${onboarding()}`),
 				this.getStartupExpansionState(),
 				1,
 				0,
