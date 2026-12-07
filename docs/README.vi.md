@@ -1,13 +1,13 @@
 # Tài liệu OpenArms
 
-[English](README.md)
+[English](README.md) · **Tiếng Việt**
 
 OpenArms là CLI/TUI local build từ mã nguồn, dựa trên Pi v1.8.0.
 
-- [Hướng dẫn terminal](terminal.vi.md) — cài đặt, Plan/Build, footer, checklist và kết quả tool.
-
-- [Tổng quan dự án](project.vi.md) — đối tượng sử dụng, phạm vi và tiêu chí thành công.
-- [Lộ trình](roadmap.vi.md) — các mốc, trạng thái và tiêu chí nghiệm thu.
-- [Kiến trúc](architecture.vi.md) — phần tái sử dụng từ Pi, dữ liệu và chế độ làm việc.
-- [Quy tắc kỹ thuật (tiếng Anh)](../RULES.md) — ràng buộc cho contributor và agent.
-- [Tài liệu OpenCode cũ](https://github.com/apase95/OpenArms/tree/snapshot-2026-12-06-07a415e/docs)
+| Chủ đề | Bắt đầu tại đây |
+| --- | --- |
+| Sử dụng OpenArms | [Hướng dẫn terminal](vi/terminal.vi.md) — cài đặt, Plan/Build, footer và checklist |
+| Tìm hiểu dự án | [Tổng quan](vi/project.vi.md) · [Kiến trúc](vi/architecture.vi.md) |
+| Phát triển và kiểm chứng | [Hướng dẫn phát triển](vi/development.vi.md) · [Quy tắc kỹ thuật (tiếng Anh)](../RULES.md) |
+| Theo dõi thay đổi | [Lộ trình](vi/roadmap.vi.md) · [Bản phát hành v0.1.1](https://github.com/apase95/OpenArms/releases/tag/v0.1.1) |
+| Lưu trữ | [Tài liệu tích hợp OpenCode cũ](https://github.com/apase95/OpenArms/tree/snapshot-2026-12-06-07a415e/docs) |

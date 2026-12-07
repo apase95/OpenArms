@@ -1,6 +1,6 @@
 # Architecture and mode design
 
-[Tiếng Việt](architecture.vi.md)
+[Tiếng Việt](../vi/architecture.vi.md)
 
 OpenArms reuses Pi's coding-agent, session engine, MCP, and CodeMode. It changes the CLI entry point, resource paths, and TUI. The session enforces the interactive mode at tool dispatch so hiding a tool declaration is not the only protection.
 

@@ -1,6 +1,6 @@
 # Tổng quan dự án
 
-[English](project.md)
+[English](../en/project.md)
 
 OpenArms là coding harness giấy phép MIT dành cho người làm việc chủ yếu trong terminal. Dự án bắt đầu từ quy trình cá nhân của người duy trì; người khác vẫn có thể fork và điều chỉnh theo nhu cầu.
 

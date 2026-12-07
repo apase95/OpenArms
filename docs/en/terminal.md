@@ -1,10 +1,10 @@
 # OpenArms terminal guide
 
-[Tiếng Việt](terminal.vi.md)
+[Tiếng Việt](../vi/terminal.vi.md)
 
 ## Build and configure
 
-Follow the [source build instructions](../README.md). The `openarms` command can coexist with `pi`; OpenArms uses `~/.openarms/agent/` for user settings and sessions. Use `/settings` to select the built-in `dark` theme, or set `"theme": "dark"` in `~/.openarms/agent/settings.json` to keep the OpenArms palette instead of following terminal colors. The startup banner uses the face-only mascot and `OpenArms v0.1.0`. In the dark theme, ordinary text is soft white and Markdown bold text and interface accents use blue `#5095E8`.
+Follow the [source build instructions](../../README.md). The `openarms` command can coexist with `pi`; OpenArms uses `~/.openarms/agent/` for user settings and sessions. Use `/settings` to select the built-in `dark` theme, or set `"theme": "dark"` in `~/.openarms/agent/settings.json` to keep the OpenArms palette instead of following terminal colors. In the dark theme, ordinary text is soft white and Markdown bold text and interface accents use blue `#5095E8`.
 
 ## Work in Plan or Build
 

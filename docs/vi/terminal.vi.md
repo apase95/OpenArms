@@ -1,10 +1,10 @@
 # Hướng dẫn terminal OpenArms
 
-[English](terminal.md)
+[English](../en/terminal.md)
 
 ## Build và cấu hình
 
-Làm theo [hướng dẫn build từ mã nguồn](../README.md). Lệnh `openarms` có thể dùng song song với `pi`; OpenArms lưu cấu hình và session tại `~/.openarms/agent/`. Dùng `/settings` để chọn theme `dark` tích hợp, hoặc đặt `"theme": "dark"` trong `~/.openarms/agent/settings.json` để dùng bảng màu OpenArms cố định. Màn hình khởi động hiện logo khuôn mặt và dòng `OpenArms v0.1.0`. Trong theme tối, chữ thường trắng dịu, còn chữ đậm Markdown và điểm nhấn giao diện dùng xanh dương `#5095E8`.
+Làm theo [hướng dẫn build từ mã nguồn](../../README.md). Lệnh `openarms` có thể dùng song song với `pi`; OpenArms lưu cấu hình và session tại `~/.openarms/agent/`. Dùng `/settings` để chọn theme `dark` tích hợp, hoặc đặt `"theme": "dark"` trong `~/.openarms/agent/settings.json` để dùng bảng màu OpenArms cố định. Trong theme tối, chữ thường trắng dịu, còn chữ đậm Markdown và điểm nhấn giao diện dùng xanh dương `#5095E8`.
 
 ## Làm việc trong Plan hoặc Build
 

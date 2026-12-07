@@ -24,7 +24,7 @@ To use `openarms` alongside `pi`, put a symlink named `openarms` to the bundled 
 - Install `openarms` from source on Linux and run it alongside `pi`, with an OpenArms TUI and separate state in `~/.openarms/`.
 - Keep Pi's session format and resume behavior, MCP, CodeMode, and scriptable CLI modes.
 
-The [roadmap](docs/roadmap.md) tracks Plan and Build modes and proposed work on project memory, context compaction, and skill invocation. See [architecture](docs/architecture.md) for the planned state and execution boundaries.
+The [roadmap](docs/en/roadmap.md) tracks Plan and Build modes and proposed work on project memory, context compaction, and skill invocation. See [architecture](docs/en/architecture.md) for state and execution boundaries.
 
 ## Contributing
 

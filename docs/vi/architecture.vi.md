@@ -1,6 +1,6 @@
 # Kiến trúc và thiết kế chế độ làm việc
 
-[English](architecture.md)
+[English](../en/architecture.md)
 
 OpenArms tái sử dụng coding-agent, bộ máy quản lý session, MCP và CodeMode của Pi; đồng thời thay đổi lệnh CLI, đường dẫn tài nguyên và TUI. Session kiểm tra quyền theo chế độ khi điều phối tool, thay vì chỉ ẩn tool khỏi model.
 

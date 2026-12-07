@@ -1,13 +1,13 @@
 # OpenArms documentation
 
-[Tiếng Việt](README.vi.md)
+**English** · [Tiếng Việt](README.vi.md)
 
 OpenArms is a source-built local CLI/TUI based on Pi v1.8.0.
 
-- [Terminal guide](terminal.md) — setup, Plan/Build, footer, checklist, and tool output.
-
-- [Project overview](project.md) — audience, scope, and success criteria.
-- [Roadmap](roadmap.md) — milestones, status, and acceptance checks.
-- [Architecture](architecture.md) — Pi reuse, state ownership, and mode design.
-- [Engineering rules](../RULES.md) — constraints for contributors and agents.
-- [Legacy OpenCode documentation](https://github.com/apase95/OpenArms/tree/snapshot-2026-12-06-07a415e/docs)
+| Area | Start here |
+| --- | --- |
+| Use OpenArms | [Terminal guide](en/terminal.md) — setup, Plan/Build, footer, and checklist |
+| Understand the project | [Overview](en/project.md) · [Architecture](en/architecture.md) |
+| Develop and verify | [Development guide](en/development.md) · [Engineering rules](../RULES.md) |
+| Track changes | [Roadmap](en/roadmap.md) · [v0.1.1 release](https://github.com/apase95/OpenArms/releases/tag/v0.1.1) |
+| Archive | [Legacy OpenCode documentation](https://github.com/apase95/OpenArms/tree/snapshot-2026-12-06-07a415e/docs) |

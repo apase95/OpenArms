@@ -1,6 +1,6 @@
 # Project overview
 
-[Tiếng Việt](project.vi.md)
+[Tiếng Việt](../vi/project.vi.md)
 
 OpenArms is an MIT-licensed coding harness for people who work primarily in a terminal. It starts with the maintainer's personal workflow and remains available for others to fork and adapt.
 
