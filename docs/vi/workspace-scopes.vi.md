@@ -41,6 +41,8 @@ Ví dụ, đổi một giao diện trong `packages/tui` có thể cần chạy c
 
 ## 4. Agent và sub-agent
 
+Xem thiết kế chi tiết về [memory và contract theo vùng](area-memory.vi.md), [bàn giao `@single`](features/single-handoffs.vi.md) và [báo cáo điều tra `@parallel`](features/parallel-handoff.vi.md).
+
 ### Quy trình đã thống nhất
 
 Mỗi sub-agent phải đọc lại memory của vùng được giao và kiểm tra bằng chứng liên quan trong vùng trước khi đi sang package khác. Quy tắc này cũng áp dụng khi nhiều sub-agent khảo sát các hướng khác nhau.
@@ -54,10 +56,10 @@ Mỗi sub-agent phải đọc lại memory của vùng được giao và kiểm 
 Sub-agent mới nhận một bản tóm tắt nhỏ gắn với mã nguồn cần khảo sát, kèm câu hỏi cụ thể từ main-agent. Mã nguồn vẫn là nguồn sự thật. Tóm tắt nên tái tạo được từ code, tránh tích lũy nhận định từ các hội thoại không liên quan hoặc báo cáo cũ của agent.
 
 - **Nội dung dự kiến, chưa chốt:** trách nhiệm của vùng, điểm vào, giao diện với package khác và file hoặc symbol để kiểm chứng. Tóm tắt giúp định hướng; sub-agent vẫn đọc code liên quan trước khi kết luận.
-- **Cách làm mới dự kiến, chưa chốt:** đánh dấu tóm tắt đã cũ khi code liên quan thay đổi và làm mới khi vùng được giao lần tiếp theo. Cân nhắc cả thay đổi giao diện ở dependency mà vùng sử dụng. Nhánh khác hoặc sửa đổi chưa commit cũng có thể làm tóm tắt lỗi thời dù tên package không đổi.
+- **Cách làm mới đã chốt:** xem [Memory theo vùng](area-memory.vi.md) để biết cách đánh dấu bản đồ cũ, kiểm tra độ mới và dùng `@update_memory`.
 - **Thử nghiệm đầu:** giao cùng một câu hỏi khảo sát chỉ đọc trong hai trường hợp có và không có tóm tắt. So độ đúng, tham chiếu tới code, số file đã đọc và thời gian; tính cả chi phí làm mới tóm tắt.
 
-Còn mở: nơi lưu và định dạng tóm tắt, thay đổi nào làm mất hiệu lực, cách xử lý nếu chưa làm mới được, và khi nào dừng hoặc mở rộng cuộc khảo sát song song.
+Còn mở: tên file cụ thể, cơ chế xác định độ mới và khi nào dừng hoặc mở rộng khảo sát song song.
 
 ### Luồng đơn: bốn vai trò
 

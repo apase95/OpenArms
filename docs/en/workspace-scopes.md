@@ -41,6 +41,8 @@ For example, a change to an interface in `packages/tui` may require both TUI che
 
 ## 4. Agents and sub-agents
 
+See the feature designs for [area memory and contracts](area-memory.md), [`@single` handoffs](features/single-handoffs.md), and [`@parallel` investigation reports](features/parallel-handoff.md).
+
 ### Agreed workflow
 
 Every scout must consult its assigned area's memory and check the relevant local evidence before crossing into another package. This also applies when multiple scouts are investigating separate leads.
@@ -54,10 +56,10 @@ Every scout must consult its assigned area's memory and check the relevant local
 A fresh scout gets a small summary tied to the code it is exploring, plus the specific question from the main agent. Source code remains authoritative. The summary should be reproducible from source rather than accumulating claims from unrelated chats or previous agent reports.
 
 - **Candidate contents, not yet agreed:** responsibility, entry points, cross-package interfaces, and paths or symbols to verify. The summary gives bearings; the scout reads the relevant code before making claims.
-- **Candidate refresh policy, not yet agreed:** mark a summary stale when relevant code changes, then refresh it when the area is next assigned. Consider dependencies whose interfaces affect the area. A different branch or uncommitted changes can make a summary stale even when the package name stays the same.
+- **Agreed refresh policy:** see [Area memory](area-memory.md) for stale markers, freshness checks, and `@update_memory`.
 - **First experiment:** ask the same read-only scout question with and without a summary. Compare correctness, source references, files read, and elapsed time. Include summary refresh cost when judging the benefit.
 
-Open decisions: summary location and format, what changes invalidate it, what to do when refresh is unavailable, and when to stop or expand parallel scouting.
+Open decisions: exact filenames, the freshness detection mechanism, and when to stop or expand parallel scouting.
 
 ### Single-thread workflow: four roles
 

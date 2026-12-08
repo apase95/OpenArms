@@ -6,6 +6,7 @@ OpenArms is a source-built local CLI/TUI based on Pi v1.8.0.
 
 | Area | Start here |
 | --- | --- |
+| Browse features | [Feature index](en/features/README.md) — available behavior and planned designs |
 | Use OpenArms | [Terminal guide](en/terminal.md) — setup, Plan/Build, footer, and checklist |
 | Understand the project | [Overview](en/project.md) · [Architecture](en/architecture.md) |
 | Develop and verify | [Development guide](en/development.md) · [Engineering rules](../RULES.md) |
