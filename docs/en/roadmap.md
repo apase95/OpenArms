@@ -36,6 +36,7 @@ These are areas to investigate. Their scope, design, and acceptance criteria are
 |---|---|
 | Multiple skills per prompt | How should one prompt select several skills while preserving existing slash commands? |
 | Hooks | Which recurring workflow steps benefit from lifecycle hooks? |
+| `/diff` terminal viewer | Start with a read-only view of `HEAD` versus the current Git workspace, with a file list and patch preview. Branch and last-turn comparisons are follow-up candidates. |
 | Guardrails | Which safeguards fit a personal CLI harness? |
 | Context window and compaction | How should OpenArms manage the context available to the model? |
 | Session context and memory | What context, if any, should a new or forked session receive? |
@@ -51,7 +52,7 @@ See [Workspace scopes](workspace-scopes.md) for agreed directions, proposals, an
 
 Use a workspace area as a candidate unit for exploration, skill discovery, and verification. Under the **code is memory** hypothesis, source code is authoritative; a short, refreshable summary points a fresh sub-agent to entry points and source evidence. Each delegation still supplies a specific question. A first experiment could compare one read-only scout with and without the summary.
 
-The research goal is to reduce skill noise and test time. Area boundaries, summary refresh, skill inheritance, cross-area test selection, and release checks are open design decisions.
+See the [feature index](features/README.md) for the ten implementation items. The [area memory design](area-memory.md) records the agreed refresh policy; the freshness detection mechanism, skill inheritance, and cross-area test selection remain open.
 
 See [architecture](architecture.md) for what to preserve during the import. Publish installation steps only after they have been exercised.
 

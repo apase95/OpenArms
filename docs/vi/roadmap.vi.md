@@ -36,6 +36,7 @@ Bắt đầu với các thay đổi có thể kiểm chứng trong luồng một
 |---|---|
 | Nhiều skill trong một prompt | Làm sao chọn nhiều skill trong cùng prompt mà vẫn giữ tương thích với lệnh slash hiện tại? |
 | Hooks | Bước lặp lại nào trong quy trình làm việc đáng chuẩn hóa bằng hook vòng đời? |
+| Trình xem `/diff` trong terminal | Bắt đầu bằng chế độ chỉ đọc so sánh `HEAD` với workspace Git hiện tại, có danh sách tệp và phần xem patch. So sánh theo nhánh hoặc theo lượt hội thoại là hướng mở rộng. |
 | Guardrails | Những cơ chế kiểm soát nào phù hợp với một harness CLI cá nhân? |
 | Context window và compaction | OpenArms nên quản lý context gửi cho model như thế nào? |
 | Context và memory của session | Phiên mới hoặc phiên fork nên nhận context gì, nếu có? |
@@ -51,7 +52,7 @@ Xem [Phân vùng workspace](workspace-scopes.vi.md) để tra các hướng đã
 
 Xem mỗi vùng workspace như một đơn vị có thể dùng chung để khảo sát code, tìm skill và chọn kiểm tra. Theo giả thuyết **code is memory**, mã nguồn là nguồn sự thật; bản tóm tắt ngắn có thể làm mới giúp sub-agent mới biết điểm vào và nơi đọc bằng chứng. Mỗi lần giao việc vẫn cần một câu hỏi cụ thể. Thử nghiệm đầu có thể so sánh cùng một sub-agent chỉ đọc trong hai trường hợp: có và không có bản tóm tắt.
 
-Mục tiêu là giảm nhiễu khi chọn skill và giảm thời gian test. Ranh giới vùng, cách làm mới tóm tắt, cách kế thừa skill, cách chọn test liên vùng và các kiểm tra trước khi phát hành vẫn chưa chốt.
+Xem [mục lục tính năng](features/README.vi.md) để tra cứu mười hạng mục triển khai. [Thiết kế memory theo vùng](area-memory.vi.md) ghi chính sách làm mới đã chốt; cơ chế xác định độ mới, cách kế thừa skill và cách chọn test liên vùng vẫn để mở.
 
 Xem [kiến trúc](architecture.vi.md) để biết phần cần giữ khi nhập Pi. Chỉ công bố hướng dẫn cài đặt sau khi đã chạy thử.
 
