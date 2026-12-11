@@ -14,7 +14,7 @@ with TemporaryDirectory(prefix="openarms-tui-") as home:
         cwd=home, env={"HOME": home, "PATH": os.environ["PATH"], "TERM": "xterm-256color"},
         encoding="utf-8", dimensions=(24, 80), timeout=8,
     ) as app:
-        app.expect_exact("▀")
+        app.expect(r"[\u2580-\u259f]+")
         app.expect_exact("OpenArms")
         app.expect_exact("commands")
         app.expect_exact("[PLAN]")

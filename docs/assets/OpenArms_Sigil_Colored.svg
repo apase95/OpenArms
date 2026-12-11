@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="220" viewBox="0 0 260 220" role="img" aria-labelledby="title">
+  <title id="title">Sigil OpenArms: khung vuông OpenCode thêm hai mắt và bốn xúc tu</title>
+
+  <!-- Thân và hai tay: khung vuông của logo OpenCode, tay thu gọn thành bậc thang -->
+  <g fill="#EAE3E3">
+    <rect x="70" y="20" width="120" height="130"></rect>
+    <polygon points="70,97 42,97 42,82 18,82 18,70 27,70 27,57 6,57 6,99 31,99 31,115 70,115"></polygon>
+    <polygon points="190,97 218,97 218,82 242,82 242,70 233,70 233,57 254,57 254,99 229,99 229,115 190,115"></polygon>
+
+    <!-- Bốn xúc tu/chân thẳng hàng dưới thân -->
+    <rect x="70" y="150" width="14" height="24"></rect>
+    <rect x="106" y="150" width="14" height="24"></rect>
+    <rect x="140" y="150" width="14" height="24"></rect>
+    <rect x="176" y="150" width="14" height="24"></rect>
+  </g>
+
+  <!-- Mặt: nửa trên tối với hai mắt, nửa dưới xám như logo gốc -->
+  <rect x="90" y="38" width="80" height="56" fill="#171516"></rect>
+  <rect x="90" y="94" width="80" height="36" fill="#4B4646"></rect>
+  <g fill="#F1ECEC">
+    <rect x="111" y="56" width="10" height="18"></rect>
+    <rect x="139" y="56" width="10" height="18"></rect>
+  </g>
+</svg>

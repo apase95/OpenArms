@@ -4,6 +4,7 @@ import { theme } from "../theme/theme.ts";
 import { DynamicBorder } from "./dynamic-border.ts";
 import { keyHint, rawKeyHint } from "./keybinding-hints.ts";
 import { openArmsLogo } from "./openarms-logo.ts";
+import { ThemedText } from "./themed-text.ts";
 
 export interface FirstTimeSetupResult {
 	shareAnalytics: boolean;
@@ -43,8 +44,7 @@ export class FirstTimeSetupComponent extends Container {
 		this.clear();
 		this.addChild(new DynamicBorder());
 		this.addChild(new Spacer(1));
-		const logo = openArmsLogo();
-		this.addChild(new Text(logo, 1, 0));
+		this.addChild(new ThemedText((width) => openArmsLogo(Math.max(1, width - 2)), 1, 0));
 		this.addChild(new Spacer(1));
 		this.addChild(
 			new Text(theme.fg("accent", theme.bold(`Welcome to ${APP_NAME}, the minimal coding agent.`)), 1, 0),

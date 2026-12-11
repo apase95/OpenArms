@@ -1,4 +1,5 @@
-import { setKeybindings } from "@earendil-works/pi-tui";
+import { stripVTControlCharacters } from "node:util";
+import { foregroundAnsi, rgbColor, setKeybindings } from "@earendil-works/pi-tui";
 import { mkdtempSync, rmSync, writeFileSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
@@ -11,8 +12,8 @@ import {
 	FirstTimeSetupComponent,
 	type FirstTimeSetupResult,
 } from "../src/modes/interactive/components/first-time-setup.ts";
-import { piLogoLines, piWordmark, supportsPiLogo } from "../src/modes/interactive/components/pi-logo.ts";
-import { initTheme } from "../src/modes/interactive/theme/theme.ts";
+import { openArmsLogo } from "../src/modes/interactive/components/openarms-logo.ts";
+import { initTheme, theme } from "../src/modes/interactive/theme/theme.ts";
 
 describe("shouldRunFirstTimeSetup", () => {
 	const originalPiExperimental = process.env.PI_EXPERIMENTAL;
@@ -108,20 +109,48 @@ describe("FirstTimeSetupComponent", () => {
 		setKeybindings(KeybindingsManager.create());
 	});
 
-	it("renders the colored pi logo and analytics opt-in without a theme picker", () => {
+	it("renders the OpenArms sigil and analytics opt-in without a theme picker", () => {
 		const component = new FirstTimeSetupComponent({
 			onSubmit: vi.fn(),
 			onCancel: vi.fn(),
 		});
 
 		const output = component.render(80).join("\n");
-		const expectedLogoLines = supportsPiLogo() ? piLogoLines() : [piWordmark()];
+		const expectedLogoLines = openArmsLogo(78).split("\n");
 
 		for (const line of expectedLogoLines) {
 			expect(output).toContain(line);
 		}
 		expect(output).toContain("Opt-in to anonymous usage data sharing?");
 		expect(output).not.toContain("Pick a theme.");
+	});
+
+	it("keeps the 35-by-9 sigil and switches to the monogram when it no longer fits", () => {
+		const component = new FirstTimeSetupComponent({ onSubmit: vi.fn(), onCancel: vi.fn() });
+		const render = (width: number) => component.render(width).map((line) => stripVTControlCharacters(line).trimEnd());
+		const wide = render(37);
+		if (process.platform === "darwin" && process.env.TERM_PROGRAM === "Apple_Terminal") {
+			expect(wide).toContain(" OA");
+			return;
+		}
+		const mark = wide.filter((line) => /[█▀▄]/.test(line));
+		expect(mark).toEqual([
+			"          █████████████████",
+			"          █████████████████",
+			" ███      █████████████████      ███",
+			" ██▄▄▄    █████████████████    ▄▄▄██",
+			" ▀▀▀██▄▄▄▄███▀▀▀▀▀▀▀▀▀▀▀███▄▄▄▄██▀▀▀",
+			"    ▀▀▀▀▀▀█████████████████▀▀▀▀▀▀",
+			"          ███▀▀▀▀▀▀▀▀▀▀▀███",
+			"          ██▀▀▀██▀▀▀██▀▀▀██",
+			"          ██   ██   ██   ██",
+		]);
+		const eye = `${foregroundAnsi(rgbColor(241, 236, 236), theme.getColorMode())}█`;
+		expect(openArmsLogo(35).split("\n")[2].split(eye)).toHaveLength(3);
+		const narrow = render(36);
+		expect(narrow).toContain(" OA");
+		expect(narrow.join("\n")).not.toMatch(/[█▀▄]/);
+		expect(render(37)).toEqual(wide);
 	});
 
 	it("submits analytics opt-in on confirm", () => {

@@ -158,7 +158,6 @@ import { CustomMessageComponent } from "./components/custom-message.ts";
 import { DynamicBorder } from "./components/dynamic-border.ts";
 import { EarendilAnnouncementComponent } from "./components/earendil-announcement.ts";
 import { playArmin3d } from "./components/easter-egg-3d.lazy.ts";
-import { openArmsLogo } from "./components/openarms-logo.ts";
 import { ExtensionEditorComponent } from "./components/extension-editor.ts";
 import { ExtensionInputComponent } from "./components/extension-input.ts";
 import { ExtensionSelectorComponent } from "./components/extension-selector.ts";
@@ -175,6 +174,7 @@ import {
 	formatAuthSelectorProviderType,
 	OAuthSelectorComponent,
 } from "./components/oauth-selector.ts";
+import { openArmsLogo } from "./components/openarms-logo.ts";
 import { createLoginMenuSelector } from "./components/radius-login-selector.ts";
 import { ScopedModelsSelectorComponent } from "./components/scoped-models-selector.ts";
 import { SessionSelectorComponent } from "./components/session-selector.ts";
@@ -250,14 +250,14 @@ class ExpandableText extends ThemedText implements Expandable {
 	private readonly state: { expanded: boolean };
 
 	constructor(
-		getCollapsedText: () => string,
-		getExpandedText: () => string,
+		getCollapsedText: (width: number) => string,
+		getExpandedText: (width: number) => string,
 		expanded = false,
 		paddingX = 0,
 		paddingY = 0,
 	) {
 		const state = { expanded };
-		super(() => (state.expanded ? getExpandedText() : getCollapsedText()), paddingX, paddingY);
+		super((width) => (state.expanded ? getExpandedText(width) : getCollapsedText(width)), paddingX, paddingY);
 		this.state = state;
 	}
 
@@ -1168,12 +1168,12 @@ export class InteractiveMode {
 		// Add header with keybindings from config (unless silenced)
 		if (this.shouldShowStartupHeader()) {
 			const showDetails = this.shouldShowStartupDetails();
-			const withLogo = (body: string) => {
-				const logo = openArmsLogo().split("\n");
+			const withLogo = (body: string, width: number) => {
+				const logo = openArmsLogo(Math.max(1, width - 2)).split("\n");
 				const info = `${theme.fg("accent", "OpenArms")} ${theme.fg("dim", "v0.1.0")}\n${body}`;
 				const lines = info.split("\n");
 				const offset = Math.max(...logo.map(visibleWidth)) + 2;
-				if (offset + Math.max(...lines.map(visibleWidth)) + 2 > this.ui.terminal.columns) {
+				if (offset + Math.max(...lines.map(visibleWidth)) + 2 > width) {
 					return `${logo.join("\n")}\n\n${info}`;
 				}
 				return Array.from({ length: Math.max(logo.length, lines.length) }, (_, i) => {
@@ -1223,11 +1223,10 @@ export class InteractiveMode {
 					"dim",
 					`Press ${keyText("app.tools.expand")} to show full startup help${showDetails ? " and loaded resources" : ""}.`,
 				);
-			const onboarding = () =>
-				theme.fg("dim", "OpenArms can explain its features and look up its documentation.");
+			const onboarding = () => theme.fg("dim", "OpenArms can explain its features and look up its documentation.");
 			const header = new BuiltInHeader(
-				() => withLogo(`${compactInstructions()}\n${compactOnboarding()}\n\n${onboarding()}`),
-				() => withLogo(`${expandedInstructions()}\n\n${onboarding()}`),
+				(width) => withLogo(`${compactInstructions()}\n${compactOnboarding()}\n\n${onboarding()}`, width),
+				(width) => withLogo(`${expandedInstructions()}\n\n${onboarding()}`, width),
 				this.getStartupExpansionState(),
 				1,
 				0,
