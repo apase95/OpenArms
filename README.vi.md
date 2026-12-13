@@ -1,7 +1,7 @@
 # OpenArms
 
 <p align="center">
-  <img src="assets/OpenArms_Sigil_Colored.svg" alt="Biểu tượng OpenArms" width="128"><br>
+  <img src="assets/OpenArms_Sigil_Colored.svg" alt="Biểu tượng OpenArms" width="192"><br>
   <img src="assets/OpenArms_Logo_Font_Colored.svg" alt="Chữ OpenArms" width="500">
 </p>
 
@@ -30,8 +30,6 @@ Plan / Build đã có trong CLI tương tác; bảy mục còn lại là [thiế
 | [`codebase-subagent-splitting`](docs/vi/workspace-scopes.vi.md) | Giao cho mỗi sub-agent một câu hỏi và vùng mã nguồn ban đầu theo package hoặc quan hệ phụ thuộc. Chỉ mở rộng sang vùng khác khi có bằng chứng cần theo dõi, thay vì mặc định quét cả repo. |
 
 ### Design Pattern
-
-Xem [sơ đồ kiến trúc và chú thích](docs/vi/feature-architecture.vi.md).
 
 <p align="center">
   <img width="640" src="docs/assets/feature-architecture/plan-build.svg" alt="Plan chỉ có công cụ đọc; Build khôi phục bộ công cụ đã cấu hình">
