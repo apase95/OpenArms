@@ -1,7 +1,7 @@
 import { backgroundAnsi, foregroundAnsi, isAppleTerminalSession, rgbColor } from "@earendil-works/pi-tui";
 import { theme } from "../theme/theme.ts";
 
-// From docs/assets/OpenArms_Sigil_Colored.svg. On the reference 7×17 px
+// From assets/OpenArms_Sigil_Colored.svg. On the reference 7×17 px
 // terminal cells, 35×9 draws 245×153 px, close to the SVG's 248×154 px ink.
 // Sample x = 11 + col * 7, y = 24.25 + row * 8.5, rounding the cuffs symmetrically.
 const pixels = [
