@@ -16,8 +16,6 @@
 
 ## Key features
 
-Plan / Build đã có trong CLI tương tác; bảy mục còn lại là [thiết kế chưa triển khai](docs/vi/features/README.vi.md).
-
 | Tính năng | Mô tả |
 | --- | --- |
 | [`/plan`, `/build`](docs/vi/terminal.vi.md) | Phiên tương tác bắt đầu ở Plan: agent có thể đọc mã nhưng không sửa file hoặc chạy lệnh shell. Dùng `/build` để cho phép thực thi kế hoạch và `/plan` để quay lại chế độ chỉ đọc. |
