@@ -1,7 +1,7 @@
 # OpenArms
 
 <p align="center">
-  <img src="assets/OpenArms_Sigil_Colored.svg" alt="OpenArms sigil" width="128"><br>
+  <img src="assets/OpenArms_Sigil_Colored.svg" alt="OpenArms sigil" width="192"><br>
   <img src="assets/OpenArms_Logo_Font_Colored.svg" alt="OpenArms wordmark" width="500">
 </p>
 
@@ -29,8 +29,6 @@ Plan / Build is available in the interactive CLI; the other seven features are [
 | [`codebase-subagent-splitting`](docs/en/workspace-scopes.md) | Assign each sub-agent a question and an initial scope based on packages or dependencies. Expand the search only when evidence leads elsewhere, rather than scanning the whole repo by default. |
 
 ### Design Pattern
-
-See the [architecture diagrams and notes](docs/en/feature-architecture.md).
 
 <p align="center">
   <img width="640" src="docs/assets/feature-architecture/plan-build.svg" alt="Plan permits only read tools; Build restores the configured tool set">
