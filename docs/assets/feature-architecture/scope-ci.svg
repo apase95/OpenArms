@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="446" viewBox="0 0 640 446" role="img" aria-labelledby="scope-ci-title scope-ci-desc">
+<title id="scope-ci-title">Scope CI: follow the impact</title>
+<desc id="scope-ci-desc">Verification follows changed packages and their dependents; full product checks gate releases and deployments.</desc>
+<defs><marker id="scope-ci-arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#22272b"/></marker></defs>
+<rect x="0" y="0" width="640" height="446" fill="#fff" stroke="none" />
+<text x="24" y="30" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="700">OPENARMS  /  FEATURE 07</text>
+<text x="616" y="30" fill="#22272b" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="700">DESIGN · NOT IMPLEMENTED</text>
+<text x="24" y="66" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="27" font-weight="700">Scope CI: follow the impact</text>
+<path d="M24 82H616" stroke="#d6dad7"/>
+<path d="M264 140H376" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#scope-ci-arrow)"/>
+<path d="M144 168V244Q144 250 150 250H160" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#scope-ci-arrow)"/>
+<path d="M496 168V244Q496 250 490 250H480" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#scope-ci-arrow)"/>
+<path d="M227 281V307Q227 313 221 313H156Q150 313 150 319V338" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#scope-ci-arrow)"/>
+<path d="M413 281V307Q413 313 419 313H484Q490 313 490 319V338" fill="none" stroke="#22272b" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#scope-ci-arrow)"/>
+<rect x="24" y="109" width="240" height="59" fill="#f0eedf" stroke="#22272b" />
+<text x="144.0" y="133" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Changed package</text>
+<text x="144.0" y="154" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Example: packages/tui</text>
+<rect x="376" y="109" width="240" height="59" fill="#eef9ee" stroke="#22272b" />
+<text x="496.0" y="133" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Affected consumer</text>
+<text x="496.0" y="154" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Example: packages/coding-agent</text>
+<rect x="160" y="221" width="320" height="60" fill="#22272b" stroke="#22272b" />
+<text x="320.0" y="245" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Select verification commands</text>
+<text x="320.0" y="266" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Include both packages in this example</text>
+<rect x="24" y="338" width="252" height="59" fill="#b5303a" stroke="#22272b" rx="5" stroke-dasharray="5 3"/>
+<text x="150.0" y="362" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Local and CI checks</text>
+<text x="150.0" y="383" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Use the same selected commands</text>
+<rect x="364" y="338" width="252" height="59" fill="#eef9ee" stroke="#22272b" />
+<text x="490.0" y="362" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Full product pipeline</text>
+<text x="490.0" y="383" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Required for release or deploy</text>
+<text x="320" y="130" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600">affects</text>
+<text x="520" y="321" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="600">release / deploy</text>
+<text x="24" y="430" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Broaden checks for shared config, lockfile changes, or unclear impact.</text>
+</svg>

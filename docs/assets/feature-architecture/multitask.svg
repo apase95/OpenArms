@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="618" viewBox="0 0 640 618" role="img" aria-labelledby="multitask-title multitask-desc">
+<title id="multitask-title">@multitask: isolated worktrees</title>
+<desc id="multitask-desc">The root coordinator distributes independent writing tasks. The expanded branch shows its branch coordinator, a Scout, an Implementer writing in the task worktree, and a Reviewer. Both branches return diffs and checks to the root for integration and verification.</desc>
+<defs><marker id="multitask-arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#22272b"/></marker></defs>
+<rect x="0" y="0" width="640" height="618" fill="#fff" stroke="none" />
+<text x="24" y="30" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="700">OPENARMS  /  FEATURE 05</text>
+<text x="616" y="30" fill="#22272b" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="700">DESIGN · NOT IMPLEMENTED</text>
+<text x="24" y="66" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="27" font-weight="700">@multitask: isolated worktrees</text>
+<path d="M24 82H616" stroke="#d6dad7"/>
+<rect x="24" y="197" width="397" height="286" fill="#f7fbf7" stroke="#64756a" stroke-dasharray="6 4"/>
+<text x="36" y="218" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="700">TASK A · EXPANDED BRANCH</text>
+<rect x="451" y="197" width="165" height="286" fill="#f7fbf7" stroke="#64756a" stroke-dasharray="6 4"/>
+<text x="463" y="218" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="700">TASK B</text>
+<rect x="150" y="318" width="134" height="138" fill="#f7fbf7" stroke="#64756a" stroke-dasharray="6 4"/>
+<text x="162" y="339" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="700">WORKTREE A</text>
+<path d="M290 158V174Q290 180 284 180H228Q222 180 222 186V232" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#multitask-arrow)"/>
+<path d="M385 158V174Q385 180 391 180H527Q533 180 533 186V232" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#multitask-arrow)"/>
+<path d="M96 287V327" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#multitask-arrow)"/>
+<path d="M217 287V301Q217 307 223 307H258Q264 307 264 313V356" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#multitask-arrow)"/>
+<path d="M348 287V327" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#multitask-arrow)"/>
+<path d="M533 287V356" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#multitask-arrow)"/>
+<path d="M421 466H431Q437 466 437 472V494Q437 500 431 500H240Q234 500 234 506V532" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#multitask-arrow)"/>
+<path d="M533 483V505Q533 511 527 511H417Q411 511 411 517V532" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#multitask-arrow)"/>
+<rect x="153" y="102" width="334" height="56" fill="#22272b" stroke="#22272b" />
+<text x="320.0" y="126" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Root coordinator</text>
+<text x="320.0" y="147" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Assign independent tasks</text>
+<rect x="43" y="232" width="359" height="55" fill="#eef9ee" stroke="#22272b" />
+<text x="222.5" y="256" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Branch coordinator</text>
+<text x="222.5" y="277" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Assign roles as needed; collect diff + checks</text>
+<rect x="42" y="327" width="98" height="60" fill="#eef9ee" stroke="#22272b" />
+<text x="91.0" y="351" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Scout</text>
+<text x="91.0" y="372" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Read-only</text>
+<rect x="294" y="327" width="109" height="60" fill="#dde1f2" stroke="#22272b" />
+<text x="348.5" y="351" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Reviewer</text>
+<text x="348.5" y="372" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Runs checks</text>
+<rect x="161" y="356" width="112" height="60" fill="#f0eedf" stroke="#22272b" />
+<text x="217.0" y="380" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Implementer</text>
+<text x="217.0" y="401" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">One writer</text>
+<rect x="462" y="232" width="143" height="55" fill="#eef9ee" stroke="#22272b" />
+<text x="533.5" y="256" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Coordinator B</text>
+<text x="533.5" y="277" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Same branch roles</text>
+<rect x="462" y="356" width="143" height="60" fill="#f0eedf" stroke="#22272b" />
+<text x="533.5" y="380" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Worktree B</text>
+<text x="533.5" y="401" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">One writer</text>
+<rect x="149" y="532" width="342" height="43" fill="#b5303a" stroke="#22272b" rx="5" stroke-dasharray="5 3"/>
+<text x="320.0" y="556" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Root: review, integrate, verify</text>
+<text x="217" y="442" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Owned by Task A</text>
+<text x="319" y="493" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600">diff + checks A</text>
+<text x="492" y="526" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600">diff + checks B</text>
+<text x="24" y="602" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Integrate in dependency order, then test the combined changes.</text>
+</svg>

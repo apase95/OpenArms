@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="388" viewBox="0 0 640 388" role="img" aria-labelledby="multi-skill-title multi-skill-desc">
+<title id="multi-skill-title">Multiple skills in one prompt</title>
+<desc id="multi-skill-desc">Explicit skill references are resolved and deduplicated. The task remains intact and selected references go to the assigned agent.</desc>
+<defs><marker id="multi-skill-arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#22272b"/></marker></defs>
+<rect x="0" y="0" width="640" height="388" fill="#fff" stroke="none" />
+<text x="24" y="30" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="700">OPENARMS  /  FEATURE 02</text>
+<text x="616" y="30" fill="#22272b" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="700">DESIGN · NOT IMPLEMENTED</text>
+<text x="24" y="66" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="27" font-weight="700">Multiple skills in one prompt</text>
+<path d="M24 82H616" stroke="#d6dad7"/>
+<path d="M136 185V243Q136 249 142 249H190" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#multi-skill-arrow)"/>
+<path d="M504 185V243Q504 249 498 249H450" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#multi-skill-arrow)"/>
+<path d="M320 278V303" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#multi-skill-arrow)"/>
+<rect x="24" y="105" width="224" height="80" fill="#f0eedf" stroke="#22272b" />
+<text x="136.0" y="129" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">User prompt</text>
+<text x="136.0" y="150" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Task + @skill:diagnosing-bugs</text>
+<text x="136.0" y="168" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">and @skill:tdd</text>
+<rect x="392" y="105" width="224" height="80" fill="#fff3d6" stroke="#22272b" />
+<text x="504.0" y="129" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Skill catalog</text>
+<text x="504.0" y="150" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Match references by name</text>
+<text x="504.0" y="168" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Skip duplicate names</text>
+<rect x="190" y="220" width="260" height="58" fill="#22272b" stroke="#22272b" />
+<text x="320.0" y="244" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Resolve selected references</text>
+<text x="320.0" y="265" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Keep the task text unchanged</text>
+<rect x="190" y="303" width="260" height="40" fill="#dde1f2" stroke="#22272b" />
+<text x="320.0" y="327" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Agent receives task + skills</text>
+<text x="24" y="372" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Existing /skill:name remains the single-skill entry point.</text>
+</svg>

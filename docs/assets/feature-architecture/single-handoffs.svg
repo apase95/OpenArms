@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="436" viewBox="0 0 640 436" role="img" aria-labelledby="single-handoffs-title single-handoffs-desc">
+<title id="single-handoffs-title">@single: independent verification</title>
+<desc id="single-handoffs-desc">The Orchestrator sends separate briefs to the Implementer and Reviewer. Both share the acceptance contract, but the Reviewer does not see the patch before the first test handoff.</desc>
+<defs><marker id="single-handoffs-arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#22272b"/></marker></defs>
+<rect x="0" y="0" width="640" height="436" fill="#fff" stroke="none" />
+<text x="24" y="30" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="700">OPENARMS  /  FEATURE 03</text>
+<text x="616" y="30" fill="#22272b" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="700">DESIGN · NOT IMPLEMENTED</text>
+<text x="24" y="66" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="27" font-weight="700">@single: independent verification</text>
+<path d="M24 82H616" stroke="#d6dad7"/>
+<rect x="24" y="205" width="592" height="128" fill="#f7fbf7" stroke="#64756a" stroke-dasharray="6 4"/>
+<text x="320.0" y="226" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700">SEPARATE BRIEFS · SAME BASELINE</text>
+<path d="M216 135H258" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#single-handoffs-arrow)"/>
+<path d="M322 163V183Q322 189 316 189H172Q166 189 166 195V243" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#single-handoffs-arrow)"/>
+<path d="M474 163V243" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#single-handoffs-arrow)"/>
+<path d="M166 308V369Q166 375 172 375H181" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#single-handoffs-arrow)"/>
+<path d="M474 308V369Q474 375 468 375H459" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#single-handoffs-arrow)"/>
+<rect x="24" y="105" width="192" height="58" fill="#eef9ee" stroke="#22272b" />
+<text x="120.0" y="129" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Read-only Scout</text>
+<text x="120.0" y="150" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Source evidence</text>
+<rect x="258" y="105" width="358" height="58" fill="#22272b" stroke="#22272b" />
+<text x="437.0" y="129" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Orchestrator</text>
+<text x="437.0" y="150" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Versioned acceptance contract</text>
+<rect x="45" y="243" width="242" height="65" fill="#eef9ee" stroke="#22272b" />
+<text x="166.0" y="267" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Implementer</text>
+<text x="166.0" y="288" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Scout evidence → patch</text>
+<rect x="353" y="243" width="242" height="65" fill="#dde1f2" stroke="#22272b" />
+<text x="474.0" y="267" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Independent Reviewer</text>
+<text x="474.0" y="288" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Write or select tests first</text>
+<rect x="181" y="356" width="278" height="38" fill="#b5303a" stroke="#22272b" rx="5" stroke-dasharray="5 3"/>
+<text x="320.0" y="380" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Verify the combined result</text>
+<text x="24" y="420" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="13" font-weight="500">The Reviewer can see the diff after the first test handoff.</text>
+</svg>

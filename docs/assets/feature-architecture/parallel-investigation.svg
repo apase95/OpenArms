@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="663" viewBox="0 0 640 663" role="img" aria-labelledby="parallel-investigation-title parallel-investigation-desc">
+<title id="parallel-investigation-title">@parallel: read-only investigation</title>
+<desc id="parallel-investigation-desc">The root coordinator gives objectives to branch coordinators. An expanded branch shows how its coordinator sends questions to read-only Scouts and consolidates their evidence before handing the report to root. Scouts are read-only; the root writes the handoff but does not implement fixes.</desc>
+<defs><marker id="parallel-investigation-arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#22272b"/></marker></defs>
+<rect x="0" y="0" width="640" height="663" fill="#fff" stroke="none" />
+<text x="24" y="30" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="700">OPENARMS  /  FEATURE 04</text>
+<text x="616" y="30" fill="#22272b" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="700">DESIGN · NOT IMPLEMENTED</text>
+<text x="24" y="66" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="27" font-weight="700">@parallel: read-only investigation</text>
+<path d="M24 82H616" stroke="#d6dad7"/>
+<rect x="24" y="193" width="397" height="298" fill="#f7fbf7" stroke="#64756a" stroke-dasharray="6 4"/>
+<text x="36" y="214" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="700">BRANCH A · EXPANDED</text>
+<rect x="451" y="193" width="165" height="298" fill="#f7fbf7" stroke="#64756a" stroke-dasharray="6 4"/>
+<text x="463" y="214" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="700">BRANCH B</text>
+<path d="M275 159V173Q275 179 269 179H228Q222 179 222 185V228" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#parallel-investigation-arrow)"/>
+<path d="M374 159V173Q374 179 380 179H527Q533 179 533 185V228" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#parallel-investigation-arrow)"/>
+<path d="M129 284V321" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#parallel-investigation-arrow)"/>
+<path d="M316 284V321" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#parallel-investigation-arrow)"/>
+<path d="M533 284V321" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#parallel-investigation-arrow)"/>
+<path d="M129 379V423" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#parallel-investigation-arrow)"/>
+<path d="M316 379V423" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#parallel-investigation-arrow)"/>
+<path d="M533 379V423" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#parallel-investigation-arrow)"/>
+<path d="M222 474V522Q222 528 228 528H242Q248 528 248 534V556" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#parallel-investigation-arrow)"/>
+<path d="M533 474V522Q533 528 527 528H396Q390 528 390 534V556" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#parallel-investigation-arrow)"/>
+<rect x="166" y="104" width="308" height="55" fill="#22272b" stroke="#22272b" />
+<text x="320.0" y="128" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Root coordinator</text>
+<text x="320.0" y="149" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Assign investigation objectives</text>
+<rect x="43" y="228" width="359" height="56" fill="#eef9ee" stroke="#22272b" />
+<text x="222.5" y="252" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Branch coordinator</text>
+<text x="222.5" y="273" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Choose Scouts and frame questions</text>
+<rect x="42" y="321" width="174" height="58" fill="#eef9ee" stroke="#22272b" />
+<text x="129.0" y="345" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Read-only Scout A1</text>
+<text x="129.0" y="366" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Check source and tests</text>
+<rect x="229" y="321" width="174" height="58" fill="#eef9ee" stroke="#22272b" />
+<text x="316.0" y="345" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Read-only Scout A2</text>
+<text x="316.0" y="366" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Check another lead</text>
+<rect x="43" y="423" width="359" height="51" fill="#dde1f2" stroke="#22272b" />
+<text x="222.5" y="447" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Branch coordinator: evidence A</text>
+<text x="222.5" y="468" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Keep source references and disagreements</text>
+<rect x="461" y="228" width="145" height="56" fill="#eef9ee" stroke="#22272b" />
+<text x="533.5" y="252" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Coordinator B</text>
+<text x="533.5" y="273" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Same branch roles</text>
+<rect x="461" y="321" width="145" height="58" fill="#eef9ee" stroke="#22272b" />
+<text x="533.5" y="345" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Read-only Scouts</text>
+<text x="533.5" y="366" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Return evidence</text>
+<rect x="461" y="423" width="145" height="51" fill="#dde1f2" stroke="#22272b" />
+<text x="533.5" y="447" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Evidence B</text>
+<text x="533.5" y="468" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Branch report</text>
+<rect x="104" y="556" width="432" height="57" fill="#fff3d6" stroke="#22272b" />
+<text x="320.0" y="580" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Root: compare → one Markdown handoff</text>
+<text x="320.0" y="601" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">.openarms/handoff/parallel/</text>
+<text x="222" y="309" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600">questions</text>
+<text x="222" y="405" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600">findings and evidence</text>
+<text x="24" y="647" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="13" font-weight="500">No Implementer in this flow. A separate user prompt starts the fix.</text>
+</svg>

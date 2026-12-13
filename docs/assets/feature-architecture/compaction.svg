@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="441" viewBox="0 0 640 441" role="img" aria-labelledby="compaction-title compaction-desc">
+<title id="compaction-title">Compaction: keep pinned constraints</title>
+<desc id="compaction-desc">The proposed extension keeps exact active pins outside the model summary and rebuilds context from the summary, active pins, and recent turns.</desc>
+<defs><marker id="compaction-arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#22272b"/></marker></defs>
+<rect x="0" y="0" width="640" height="441" fill="#fff" stroke="none" />
+<text x="24" y="30" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="700">OPENARMS  /  FEATURE 06</text>
+<text x="616" y="30" fill="#22272b" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="700">AGREED SCOPE · NOT IMPLEMENTED</text>
+<text x="24" y="66" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="27" font-weight="700">Compaction: keep pinned constraints</text>
+<path d="M24 82H616" stroke="#d6dad7"/>
+<rect x="24" y="207" width="592" height="100" fill="#f7fbf7" stroke="#64756a" stroke-dasharray="6 4"/>
+<text x="320.0" y="228" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700">THREE SOURCES FOR MODEL CONTEXT</text>
+<path d="M122 162V244" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#compaction-arrow)"/>
+<path d="M519 162V244" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#compaction-arrow)"/>
+<path d="M126 287V324Q126 330 132 330H224Q230 330 230 336V351" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#compaction-arrow)"/>
+<path d="M320 287V351" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#compaction-arrow)"/>
+<path d="M514 287V324Q514 330 508 330H416Q410 330 410 336V351" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#compaction-arrow)"/>
+<rect x="24" y="112" width="196" height="50" fill="#dde1f2" stroke="#22272b" />
+<text x="122.0" y="136" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Older conversation</text>
+<rect x="422" y="112" width="194" height="50" fill="#f0eedf" stroke="#22272b" />
+<text x="519.0" y="136" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">User @pin lines</text>
+<rect x="42" y="244" width="168" height="43" fill="#dde1f2" stroke="#22272b" />
+<text x="126.0" y="268" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Running summary</text>
+<rect x="236" y="244" width="168" height="43" fill="#dde1f2" stroke="#22272b" />
+<text x="320.0" y="268" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Recent turns</text>
+<rect x="430" y="244" width="168" height="43" fill="#fff3d6" stroke="#22272b" />
+<text x="514.0" y="268" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Session Markdown</text>
+<rect x="141" y="351" width="358" height="46" fill="#22272b" stroke="#22272b" />
+<text x="320.0" y="375" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Model context rebuilt for resuming</text>
+<text x="164" y="197" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600">summarize</text>
+<text x="527" y="195" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="600">save exact text</text>
+<text x="472" y="347" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600">active pins only</text>
+<text x="24" y="425" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Original history stays in the session; active pins are inserted once.</text>
+</svg>
