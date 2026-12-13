@@ -12,16 +12,16 @@
 <path d="M320 278V303" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#multi-skill-arrow)"/>
 <rect x="24" y="105" width="224" height="80" fill="#f0eedf" stroke="#22272b" />
 <text x="136.0" y="129" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">User prompt</text>
-<text x="136.0" y="150" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Task + @skill:diagnosing-bugs</text>
-<text x="136.0" y="168" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">and @skill:tdd</text>
+<text x="136.0" y="150" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Task + @skill:tdd</text>
+<text x="136.0" y="168" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">and @skill:code-review</text>
 <rect x="392" y="105" width="224" height="80" fill="#fff3d6" stroke="#22272b" />
 <text x="504.0" y="129" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Skill catalog</text>
 <text x="504.0" y="150" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Match references by name</text>
 <text x="504.0" y="168" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Skip duplicate names</text>
 <rect x="190" y="220" width="260" height="58" fill="#22272b" stroke="#22272b" />
-<text x="320.0" y="244" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Resolve selected references</text>
+<text x="320.0" y="244" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Resolve skill references</text>
 <text x="320.0" y="265" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Keep the task text unchanged</text>
 <rect x="190" y="303" width="260" height="40" fill="#dde1f2" stroke="#22272b" />
-<text x="320.0" y="327" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Agent receives task + skills</text>
+<text x="320.0" y="327" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Agent: task + skills</text>
 <text x="24" y="372" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Existing /skill:name remains the single-skill entry point.</text>
 </svg>

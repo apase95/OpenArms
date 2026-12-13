@@ -27,7 +27,7 @@
 <rect x="141" y="351" width="358" height="46" fill="#22272b" stroke="#22272b" />
 <text x="320.0" y="375" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Model context rebuilt for resuming</text>
 <text x="164" y="197" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600">summarize</text>
-<text x="527" y="195" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="600">save exact text</text>
+<text x="527" y="195" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="600">save verbatim</text>
 <text x="472" y="347" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600">active pins only</text>
 <text x="24" y="425" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Original history stays in the session; active pins are inserted once.</text>
 </svg>

@@ -31,35 +31,35 @@ Plan / Build is available in the interactive CLI; the other seven features are [
 ### Design Pattern
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/plan-build.svg" alt="Plan permits only read tools; Build restores the configured tool set">
+  <img width="800" src="docs/assets/feature-architecture/plan-build.svg" alt="Plan permits only read tools; Build restores the configured tool set">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/multi-skill.svg" alt="Selecting multiple skills in one prompt">
+  <img width="800" src="docs/assets/feature-architecture/multi-skill.svg" alt="Selecting multiple skills in one prompt">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/single-handoffs.svg" alt="Handoffs between the Scout, Orchestrator, Implementer, and Reviewer">
+  <img width="800" src="docs/assets/feature-architecture/single-handoffs.svg" alt="Handoffs between the Scout, Orchestrator, Implementer, and Reviewer">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/parallel-investigation.svg" alt="Read-only Scouts send evidence back to a coordinator for a Markdown handoff">
+  <img width="800" src="docs/assets/feature-architecture/parallel-investigation.svg" alt="Read-only Scouts send evidence back to a coordinator for a Markdown handoff">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/multitask.svg" alt="A multitask branch with a coordinator, Scout, Implementer, and Reviewer">
+  <img width="800" src="docs/assets/feature-architecture/multitask.svg" alt="A multitask branch with a coordinator, Scout, Implementer, and Reviewer">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/compaction.svg" alt="Compacted context contains a summary, recent turns, and pinned constraints">
+  <img width="800" src="docs/assets/feature-architecture/compaction.svg" alt="Compacted context contains a summary, recent turns, and pinned constraints">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/scope-ci.svg" alt="Selecting checks for changed and affected packages">
+  <img width="800" src="docs/assets/feature-architecture/scope-ci.svg" alt="Selecting checks for changed and affected packages">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/codebase-subagent-splitting.svg" alt="A Scout starts in one code area and expands the investigation when the evidence warrants it">
+  <img width="800" src="docs/assets/feature-architecture/codebase-subagent-splitting.svg" alt="A Scout starts in one code area and expands the investigation when the evidence warrants it">
 </p>
 
 ## Architecture

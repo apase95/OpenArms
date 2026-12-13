@@ -20,14 +20,14 @@
 <text x="157.0" y="151" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Question + starting area</text>
 <rect x="350" y="106" width="266" height="63" fill="#fff3d6" stroke="#22272b" />
 <text x="483.0" y="130" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Area map + report contract</text>
-<text x="483.0" y="151" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Point to source and test evidence</text>
+<text x="483.0" y="151" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Point to code and tests</text>
 <rect x="44" y="248" width="298" height="67" fill="#eef9ee" stroke="#22272b" />
 <text x="193.0" y="272" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Read-only Scout</text>
 <text x="193.0" y="293" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Verify against source and tests</text>
 <rect x="410" y="248" width="188" height="67" fill="#eef9ee" stroke="#22272b" />
 <text x="504.0" y="272" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Related package</text>
-<text x="504.0" y="293" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Follow evidence if needed</text>
+<text x="504.0" y="293" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Follow the evidence</text>
 <rect x="69" y="367" width="248" height="30" fill="#f0eedf" stroke="#22272b" />
-<text x="193.0" y="391" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Evidence report to Orchestrator</text>
+<text x="193.0" y="391" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Report to Orchestrator</text>
 <text x="24" y="421" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Area labels guide investigation; they do not grant tool permissions.</text>
 </svg>

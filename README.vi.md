@@ -32,35 +32,35 @@ Plan / Build đã có trong CLI tương tác; bảy mục còn lại là [thiế
 ### Design Pattern
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/plan-build.svg" alt="Plan chỉ có công cụ đọc; Build khôi phục bộ công cụ đã cấu hình">
+  <img width="800" src="docs/assets/feature-architecture/plan-build.svg" alt="Plan chỉ có công cụ đọc; Build khôi phục bộ công cụ đã cấu hình">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/multi-skill.svg" alt="Luồng chọn nhiều skill từ một prompt">
+  <img width="800" src="docs/assets/feature-architecture/multi-skill.svg" alt="Luồng chọn nhiều skill từ một prompt">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/single-handoffs.svg" alt="Luồng bàn giao giữa Scout, Orchestrator, Implementer và Reviewer">
+  <img width="800" src="docs/assets/feature-architecture/single-handoffs.svg" alt="Luồng bàn giao giữa Scout, Orchestrator, Implementer và Reviewer">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/parallel-investigation.svg" alt="Các Scout chỉ đọc trả bằng chứng về điều phối viên để tổng hợp thành báo cáo Markdown">
+  <img width="800" src="docs/assets/feature-architecture/parallel-investigation.svg" alt="Các Scout chỉ đọc trả bằng chứng về điều phối viên để tổng hợp thành báo cáo Markdown">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/multitask.svg" alt="Một nhánh multitask gồm điều phối viên, Scout, Implementer và Reviewer">
+  <img width="800" src="docs/assets/feature-architecture/multitask.svg" alt="Một nhánh multitask gồm điều phối viên, Scout, Implementer và Reviewer">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/compaction.svg" alt="Ngữ cảnh sau compaction gồm tóm tắt, các lượt gần đây và ràng buộc đã ghim">
+  <img width="800" src="docs/assets/feature-architecture/compaction.svg" alt="Ngữ cảnh sau compaction gồm tóm tắt, các lượt gần đây và ràng buộc đã ghim">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/scope-ci.svg" alt="Chọn kiểm thử theo package thay đổi và package bị ảnh hưởng">
+  <img width="800" src="docs/assets/feature-architecture/scope-ci.svg" alt="Chọn kiểm thử theo package thay đổi và package bị ảnh hưởng">
 </p>
 
 <p align="center">
-  <img width="640" src="docs/assets/feature-architecture/codebase-subagent-splitting.svg" alt="Scout bắt đầu ở một vùng mã nguồn và mở rộng khảo sát khi có bằng chứng">
+  <img width="800" src="docs/assets/feature-architecture/codebase-subagent-splitting.svg" alt="Scout bắt đầu ở một vùng mã nguồn và mở rộng khảo sát khi có bằng chứng">
 </p>
 
 

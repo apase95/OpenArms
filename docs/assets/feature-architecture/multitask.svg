@@ -26,7 +26,7 @@
 <text x="320.0" y="147" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Assign independent tasks</text>
 <rect x="43" y="232" width="359" height="55" fill="#eef9ee" stroke="#22272b" />
 <text x="222.5" y="256" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Branch coordinator</text>
-<text x="222.5" y="277" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Assign roles as needed; collect diff + checks</text>
+<text x="222.5" y="277" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Assign roles; collect diff + checks</text>
 <rect x="42" y="327" width="98" height="60" fill="#eef9ee" stroke="#22272b" />
 <text x="91.0" y="351" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Scout</text>
 <text x="91.0" y="372" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Read-only</text>
@@ -34,11 +34,11 @@
 <text x="348.5" y="351" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Reviewer</text>
 <text x="348.5" y="372" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Runs checks</text>
 <rect x="161" y="356" width="112" height="60" fill="#f0eedf" stroke="#22272b" />
-<text x="217.0" y="380" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Implementer</text>
+<text x="217.0" y="380" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Implementer</text>
 <text x="217.0" y="401" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">One writer</text>
 <rect x="462" y="232" width="143" height="55" fill="#eef9ee" stroke="#22272b" />
 <text x="533.5" y="256" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Coordinator B</text>
-<text x="533.5" y="277" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Same branch roles</text>
+<text x="533.5" y="277" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Same roles</text>
 <rect x="462" y="356" width="143" height="60" fill="#f0eedf" stroke="#22272b" />
 <text x="533.5" y="380" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Worktree B</text>
 <text x="533.5" y="401" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">One writer</text>

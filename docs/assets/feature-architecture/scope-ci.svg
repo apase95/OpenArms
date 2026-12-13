@@ -17,17 +17,17 @@
 <text x="144.0" y="154" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Example: packages/tui</text>
 <rect x="376" y="109" width="240" height="59" fill="#eef9ee" stroke="#22272b" />
 <text x="496.0" y="133" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Affected consumer</text>
-<text x="496.0" y="154" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Example: packages/coding-agent</text>
+<text x="496.0" y="154" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">packages/coding-agent</text>
 <rect x="160" y="221" width="320" height="60" fill="#22272b" stroke="#22272b" />
 <text x="320.0" y="245" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Select verification commands</text>
-<text x="320.0" y="266" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Include both packages in this example</text>
+<text x="320.0" y="266" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Check both packages</text>
 <rect x="24" y="338" width="252" height="59" fill="#b5303a" stroke="#22272b" rx="5" stroke-dasharray="5 3"/>
 <text x="150.0" y="362" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Local and CI checks</text>
-<text x="150.0" y="383" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Use the same selected commands</text>
+<text x="150.0" y="383" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Same commands</text>
 <rect x="364" y="338" width="252" height="59" fill="#eef9ee" stroke="#22272b" />
 <text x="490.0" y="362" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Full product pipeline</text>
-<text x="490.0" y="383" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Required for release or deploy</text>
+<text x="490.0" y="383" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">For release and deploy</text>
 <text x="320" y="130" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600">affects</text>
-<text x="520" y="321" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="600">release / deploy</text>
+<text x="500" y="321" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="12" font-weight="600">release / deploy</text>
 <text x="24" y="430" fill="#22272b" text-anchor="start" font-family="system-ui, sans-serif" font-size="13" font-weight="500">Broaden checks for shared config, lockfile changes, or unclear impact.</text>
 </svg>

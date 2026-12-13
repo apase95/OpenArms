@@ -23,24 +23,24 @@
 <path d="M533 474V522Q533 528 527 528H396Q390 528 390 534V556" fill="none" stroke="#22272b" stroke-width="1.4"  marker-end="url(#parallel-investigation-arrow)"/>
 <rect x="166" y="104" width="308" height="55" fill="#22272b" stroke="#22272b" />
 <text x="320.0" y="128" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Root coordinator</text>
-<text x="320.0" y="149" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Assign investigation objectives</text>
+<text x="320.0" y="149" fill="#fff" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Assign read-only investigations</text>
 <rect x="43" y="228" width="359" height="56" fill="#eef9ee" stroke="#22272b" />
 <text x="222.5" y="252" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Branch coordinator</text>
 <text x="222.5" y="273" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Choose Scouts and frame questions</text>
 <rect x="42" y="321" width="174" height="58" fill="#eef9ee" stroke="#22272b" />
-<text x="129.0" y="345" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Read-only Scout A1</text>
-<text x="129.0" y="366" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Check source and tests</text>
+<text x="129.0" y="345" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Scout A1</text>
+<text x="129.0" y="366" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Read code and tests</text>
 <rect x="229" y="321" width="174" height="58" fill="#eef9ee" stroke="#22272b" />
-<text x="316.0" y="345" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Read-only Scout A2</text>
-<text x="316.0" y="366" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Check another lead</text>
+<text x="316.0" y="345" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Scout A2</text>
+<text x="316.0" y="366" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Read another area</text>
 <rect x="43" y="423" width="359" height="51" fill="#dde1f2" stroke="#22272b" />
 <text x="222.5" y="447" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Branch coordinator: evidence A</text>
 <text x="222.5" y="468" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Keep source references and disagreements</text>
 <rect x="461" y="228" width="145" height="56" fill="#eef9ee" stroke="#22272b" />
 <text x="533.5" y="252" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Coordinator B</text>
-<text x="533.5" y="273" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Same branch roles</text>
+<text x="533.5" y="273" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Same roles</text>
 <rect x="461" y="321" width="145" height="58" fill="#eef9ee" stroke="#22272b" />
-<text x="533.5" y="345" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Read-only Scouts</text>
+<text x="533.5" y="345" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Scouts</text>
 <text x="533.5" y="366" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="400">Return evidence</text>
 <rect x="461" y="423" width="145" height="51" fill="#dde1f2" stroke="#22272b" />
 <text x="533.5" y="447" fill="#22272b" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Evidence B</text>
