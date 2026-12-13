@@ -15,8 +15,6 @@
 
 ## Key features
 
-Plan / Build is available in the interactive CLI; the other seven features are [designs that are not yet implemented](docs/en/features/README.md).
-
 | Feature | Description |
 | --- | --- |
 | [`/plan`, `/build`](docs/en/terminal.md) | Interactive sessions start in Plan: the agent can read code but cannot edit files or run shell commands. Use `/build` to allow execution and `/plan` to return to read-only mode. |
